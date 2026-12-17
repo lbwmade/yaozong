@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta name="AIGC" content='{"Label":"1","ContentProducer":"001191110000802100433B10002","ProduceID":"381207827091217_1797514660_406791db2d919c4719e56e36ab71a458","ReservedCode1":"5eb5331625f5d2088fdfc41953ccc0d6c3e1ce937009e3dd32f5716eebdd7951","ContentPropagator":"001191110000802100433B10002","PropagateID":"381207827091217_1797514660_406791db2d919c4719e56e36ab71a458","ReservedCode2":"5eb5331625f5d2088fdfc41953ccc0d6c3e1ce937009e3dd32f5716eebdd7951"}'>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>药剂学预测题：标准答案与速记关键词</title>
+<style>
+  :root {
+    --page-bg: #eef3f9;
+    --card-bg: #ffffff;
+    --text: #1f2937;
+    --title: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --header-bg: #1e3a5f;
+    --header-text: #ffffff;
+    --stripe-bg: #f8fafc;
+    --prob-bg: #eef2ff;
+    --prob-text: #3730a3;
+    --key-bg: #fff7e6;
+    --key-text: #7c2d12;
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --note-bg: #fff1f2;
+    --note-border: #fda4af;
+    --note-text: #9f1239;
+    --mn-bg: #ecfdf5;
+    --mn-text: #065f46;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: var(--page-bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 1640px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+    padding: 22px 24px 28px;
+  }
+  h1 { margin: 0 0 6px; color: var(--title); font-size: 22px; letter-spacing: 0.5px; }
+  .subtitle { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; font-size: 12.5px; color: var(--muted); align-items: center; }
+  .badge {
+    display: inline-block; padding: 1px 7px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px;
+    margin-right: 6px; vertical-align: 1px; white-space: nowrap;
+  }
+  .b-brief { background: #e2e8f0; color: #334155; }
+  .b-full  { background: var(--indigo-soft); color: var(--indigo); }
+  .b-note  { background: var(--note-bg); color: var(--note-text); border: 1px solid var(--note-border); }
+  .b-phrase { background: #fef3c7; color: #92400e; }
+  .b-mnem  { background: #d1fae5; color: #065f46; }
+  .control-bar {
+    position: sticky; top: 0; z-index: 60;
+    max-width: 1640px; margin: 0 auto 12px;
+    background: rgba(30, 58, 95, 0.97); color: #fff;
+    border-radius: 10px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
+  }
+  .control-bar.collapsed { width: max-content; max-width: 100%; }
+  .control-inner { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }
+  .bar-toggle {
+    border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.14);
+    color: #fff; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  .bar-toggle:hover { background: rgba(255, 255, 255, 0.26); }
+  .control-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; }
+  .control-bar.collapsed .control-body { display: none; }
+  .bar-btn {
+    border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.10);
+    color: #fff; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+  }
+  .bar-btn:hover { background: rgba(255, 255, 255, 0.22); }
+  .bar-btn.primary { background: #f59e0b; border-color: #f59e0b; color: #1f2937; }
+  .bar-btn.primary:hover { background: #fbbf24; }
+  .col-btn.on { background: #e0f2fe; border-color: #7dd3fc; color: #0c4a6e; }
+  .col-btn.on:hover { background: #bae6fd; }
+  .col-btn.off { background: transparent; border-style: dashed; color: #cbd5e1; text-decoration: line-through; }
+  .col-btn.off:hover { background: rgba(255, 255, 255, 0.10); }
+  .bar-sep { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.3); display: inline-block; }
+  .bar-label { font-size: 12.5px; color: #cbd5e1; }
+  .bar-hint { font-size: 12px; color: #94a3b8; }
+  .table-wrap { overflow: visible; border-radius: 8px; }
+  table.hide-col-0 th:nth-child(1), table.hide-col-0 td:nth-child(1),
+  table.hide-col-1 th:nth-child(2), table.hide-col-1 td:nth-child(2),
+  table.hide-col-2 th:nth-child(3), table.hide-col-2 td:nth-child(3),
+  table.hide-col-3 th:nth-child(4), table.hide-col-3 td:nth-child(4),
+  table.hide-col-4 th:nth-child(5), table.hide-col-4 td:nth-child(5) { display: none; }
+  tr[id] { scroll-margin-top: calc(var(--bar-h, 56px) + 64px); }
+  table {
+    width: 100%; min-width: 1080px; border-collapse: collapse; table-layout: fixed;
+    background: #ffffff; color: var(--text); font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border); padding: 10px 12px; vertical-align: top;
+    white-space: normal; word-break: break-word; overflow-wrap: anywhere;
+    color: var(--text); background: #ffffff; text-align: left;
+  }
+  th {
+    background: var(--header-bg); color: var(--header-text); font-weight: 700;
+    text-align: center; position: sticky; top: var(--bar-h, 56px); z-index: 5;
+  }
+  tbody tr:nth-child(even) td { background: var(--stripe-bg); }
+  tbody tr:nth-child(even) td.key { background: var(--key-bg); }
+  tbody tr:nth-child(even) td.answer { background: var(--stripe-bg); }
+  td.no { text-align: center; font-weight: 700; color: var(--title); font-size: 15px; }
+  td.no a { color: inherit; text-decoration: none; }
+  td.title { font-weight: 700; color: var(--title); font-size: 14px; }
+  td.prob { text-align: center; font-weight: 700; color: var(--prob-text); background: var(--prob-bg) !important; }
+  td.answer { color: #111827; }
+  td.key { color: var(--key-text); background: var(--key-bg) !important; }
+  .brief { font-size: 13.5px; }
+  .brief .pt { margin: 0 0 4px; }
+  details.full { margin-top: 8px; }
+  details.full summary {
+    cursor: pointer; color: var(--indigo); font-weight: 600; font-size: 13px;
+    padding: 4px 6px; border-radius: 6px; background: var(--indigo-soft);
+    list-style: none; user-select: none;
+  }
+  details.full summary::-webkit-details-marker { display: none; }
+  details.full summary::after { content: " ▾"; font-size: 12px; }
+  details.full[open] summary::after { content: " ▴"; }
+  details.full summary:hover { background: #e0e7ff; }
+  .full-body {
+    margin-top: 6px; padding: 9px 11px; background: #f8fafc;
+    border-left: 3px solid #818cf8; border-radius: 6px; font-size: 13px;
+  }
+  .full-body .src { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+  .full-body .sec-h { font-weight: 700; color: #1e3a8a; margin: 9px 0 3px; font-size: 13.5px; }
+  .full-body .sec-h:first-of-type { margin-top: 0; }
+  .full-body p { margin: 0 0 4px; text-align: justify; }
+  .full-body p:last-child { margin-bottom: 0; }
+  .note {
+    margin-top: 7px; padding: 6px 8px; background: var(--note-bg);
+    border: 1px dashed var(--note-border); color: var(--note-text);
+    border-radius: 6px; font-size: 12.5px; line-height: 1.55;
+  }
+  .keys { font-size: 13.5px; line-height: 1.7; }
+  .keys .kline { padding: 2px 0 2px 10px; border-left: 3px solid #f59e0b; margin: 0 0 4px; color: #78350f; }
+  .keys .kline:last-child { margin-bottom: 0; }
+  .keys .kline b { color: #7c2d12; font-weight: 700; }
+  .foot { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .foot section {
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+    background: #fbfdff;
+  }
+  .foot h2 { margin: 0 0 8px; font-size: 15px; color: var(--title); }
+  .foot ol, .foot ul { margin: 0; padding-left: 20px; font-size: 13px; }
+  .foot li { margin-bottom: 5px; }
+  .foot a { color: var(--indigo); text-decoration: none; font-weight: 700; }
+  .foot a:hover { text-decoration: underline; }
+  .foot .muted { color: var(--muted); font-size: 12.5px; }
+  @media (max-width: 1100px) {
+    .table-wrap { overflow-x: auto; }
+    th { position: static; }
+  }
+  @media (max-width: 900px) {
+    body { padding: 10px; }
+    .container { padding: 14px; border-radius: 10px; }
+    .foot { grid-template-columns: 1fr; }
+    .control-inner { padding: 7px 9px; gap: 6px; }
+    .bar-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="control-bar" id="controlBar">
+  <div class="control-inner">
+    <button id="barToggle" class="bar-toggle" type="button" aria-expanded="true">▾ 收起控制栏</button>
+    <div class="control-body" id="controlBody">
+      <button id="toggleAll" class="bar-btn primary" type="button">展开全部完整答案</button>
+      <span class="bar-sep"></span>
+      <span class="bar-label">列显示：</span>
+      <button class="bar-btn col-btn on" type="button" data-col="0" aria-pressed="true">编号</button>
+      <button class="bar-btn col-btn on" type="button" data-col="1" aria-pressed="true">预测题</button>
+      <button class="bar-btn col-btn on" type="button" data-col="2" aria-pressed="true">概率</button>
+      <button class="bar-btn col-btn on" type="button" data-col="3" aria-pressed="true">标准答案</button>
+      <button class="bar-btn col-btn on" type="button" data-col="4" aria-pressed="true">速记关键词</button>
+      <span class="bar-hint">点击列名隐藏该列，再点显示；共 20 题</span>
+    </div>
+  </div>
+</div>
+<div class="container">
+  <h1>药剂学预测题：标准答案与速记关键词</h1>
+  <p class="subtitle">按原表格「概率」降序排列，概率相同按原编号顺序排列。标准答案＝精简版（采分点）＋可展开完整版（以 PDF《工业药剂学考前点睛知识清单》详细答案为准）；速记列＝答案简化版，只留语义重要的关键词。</p>
+  <div class="legend">
+    <span><span class="badge b-brief">精简</span>表格速记用，约 150–250 字</span>
+    <span><span class="badge b-full">完整</span>点击展开 PDF 10 分答题版（分层、带分值）</span>
+    <span><span class="badge b-phrase">速记</span>答案简化版：只留语义重要的关键词，按答题顺序排列，看到词能回忆整句答案</span>
+    <span><span class="badge b-note">注</span>PDF 中不规范、笔误或前后不一致处</span>
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th style="width:4.5%">编号</th>
+        <th style="width:11%">预测题</th>
+        <th style="width:5.5%">概率</th>
+        <th style="width:47%">标准答案（精简＋可展开完整版）</th>
+        <th style="width:32%">答案关键词速记（答案简化版）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr id="q6">
+        <td class="no"><a href="#q6">Q6</a></td>
+        <td class="title">片剂四大辅料及作用</td>
+        <td class="prob">28%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①填充剂（稀释剂）：主药剂量小时增大片重与体积、便于成型；常用淀粉、乳糖、糊精、预胶化淀粉、MCC、甘露醇、磷酸氢钙。</div><div class="pt">②黏合剂（含润湿剂）：使粉末黏结成粒、改善可压性；常用HPMC、PVP、淀粉浆、糖浆、明胶浆、CMC-Na；润湿剂为水、乙醇。</div><div class="pt">③崩解剂：吸水膨胀促使片剂崩解；常用干淀粉、CMS-Na、PVPP、L-HPC、CCMC-Na。</div><div class="pt">④润滑剂：降低摩擦、改善流动性、防黏冲；硬脂酸镁、滑石粉、微粉硅胶（助流剂）、PEG、月桂醇硫酸镁。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）填充剂（稀释剂）（2.5分）</div><p>作用：当主药剂量较小（如小于0.1 g）时，增加片剂的重量与体积，使物料具有一定的成型性，便于压片；必要时兼起吸附作用以吸收挥发油等液体成分。</p><p>常用辅料：淀粉、乳糖、糊精、预胶化淀粉、微晶纤维素（MCC，兼有干黏合剂作用）、甘露醇、磷酸氢钙等。</p><div class="sec-h">（二）黏合剂（润湿剂与黏合剂）（2.5分）</div><p>作用：使具有黏性的物料粉末相互黏结，制备成具有一定强度和流动性的颗粒，改善物料的成型性与可压性。润湿剂（蒸馏水、乙醇）本身无黏性，通过润湿物料诱发其本身黏性；黏合剂则为加入的具有黏性的固体粉末或溶液。</p><p>常用黏合剂：羟丙甲纤维素（HPMC）、聚维酮（PVP）、淀粉浆、糖浆、明胶浆、羧甲基纤维素钠（CMC-Na）等。</p><div class="sec-h">（三）崩解剂（2.5分）</div><p>作用：具有良好的吸水性与膨胀性，促使片剂在胃肠液中迅速吸湿、膨胀、崩解成细小颗粒，增大药物与溶出介质的接触面积，有利于药物溶出与吸收。</p><p>常用辅料：干淀粉、羧甲基淀粉钠（CMS-Na）、交联聚维酮（PVPP）、低取代羟丙纤维素（L-HPC）、交联羧甲基纤维素钠（CCMC-Na）等。</p><div class="sec-h">（四）润滑剂（2.5分）</div><p>作用：降低颗粒与颗粒之间、颗粒与冲模内壁之间的摩擦力，改善颗粒流动性，防止黏冲，使片剂表面光洁、重量准确。广义润滑剂还包括助流剂与抗黏剂。</p><p>常用辅料：硬脂酸镁（疏水性润滑剂）、滑石粉、微粉硅胶（助流剂）、聚乙二醇类、月桂醇硫酸镁等。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>「微粉硅胶」规范分类为助流剂（PDF 已括注），答题时写「润滑剂（含助流剂、抗黏剂）：硬脂酸镁、滑石粉、微粉硅胶」更稳妥；崩解剂正文还列有干淀粉、CCMC-Na，比采分点更全。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>填充剂</b>：增片重体积·便于成型（淀粉·乳糖·MCC·甘露醇）</div><div class="kline"><b>黏合剂</b>：黏结成粒·改善可压性（HPMC·PVP·淀粉浆；润湿剂：水·乙醇）</div><div class="kline"><b>崩解剂</b>：吸水膨胀·促崩解（CMS-Na·PVPP·L-HPC）</div><div class="kline"><b>润滑剂</b>：降摩擦·改善流动·防黏冲（硬脂酸镁·滑石粉·微粉硅胶）</div></div>
+        </td>
+      </tr>
+      <tr id="q7">
+        <td class="no"><a href="#q7">Q7</a></td>
+        <td class="title">注射剂附加剂及作用</td>
+        <td class="prob">25%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①pH调节剂：盐酸、氢氧化钠、枸橼酸/枸橼酸钠、磷酸缓冲对；调pH至适宜范围、保证稳定、减少刺激。</div><div class="pt">②抗氧剂：亚硫酸氢钠、焦亚硫酸钠（偏酸）；亚硫酸钠、硫代硫酸钠（偏碱）；抑制主药氧化。</div><div class="pt">③金属络合剂：EDTA-2Na、依地酸钙钠；络合Cu²⁺、Fe³⁺等催化离子，常与抗氧剂合用。</div><div class="pt">④等渗调节剂：NaCl、葡萄糖、甘油；调至与血浆等渗，防溶血与疼痛。</div><div class="pt">⑤抑菌剂：苯甲醇、苯酚、甲酚、三氯叔丁醇；仅用于多剂量；静脉输液及椎管内、硬膜外、脑池内不得加入；另加增溶/稳定剂等。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）pH调节剂（2分）</div><p>作用：调节药液pH至适宜范围，提高药物在水溶液中的稳定性，减少注射时对机体组织的刺激性，并保证药液与血液pH尽量接近。常用：盐酸、氢氧化钠、氢氧化钾、碳酸氢钠、枸橼酸/枸橼酸钠缓冲对、磷酸缓冲对等。</p><div class="sec-h">（二）抗氧剂（2分）</div><p>作用：通过自身优先被氧化或清除自由基，抑制主药发生氧化降解，提高药液在贮存期内的稳定性。常用：亚硫酸氢钠、焦亚硫酸钠（多用于偏酸性药液）、亚硫酸钠、硫代硫酸钠（多用于偏碱性药液）等。</p><div class="sec-h">（三）金属络合剂（螯合剂）（2分）</div><p>作用：与药液中微量存在的铜、铁等金属离子形成稳定的络合物，消除金属离子对药物自动氧化反应的催化作用，常与抗氧剂配合使用。常用：依地酸二钠（EDTA-2Na）、依地酸钙钠等。</p><div class="sec-h">（四）等渗调节剂（2分）</div><p>作用：调节药液渗透压，使之与血浆等渗或接近等渗，防止低渗引起溶血或高渗造成局部疼痛与血细胞损伤。常用：氯化钠、葡萄糖、甘油、磷酸盐缓冲对等。</p><div class="sec-h">（五）抑菌剂及其他附加剂（2分）</div><p>抑菌剂：仅用于多剂量包装注射剂，抑制多次取用过程中微生物的生长繁殖；常用苯甲醇、苯酚、甲酚、三氯叔丁醇等；静脉输液以及椎管内、硬膜外、脑池内注射剂一般不得加入抑菌剂。此外还可根据需要加入增溶剂、助溶剂、稳定剂、乳化剂、助悬剂等；所有附加剂均应不影响疗效、不干扰检验，使用浓度不得产生毒性或明显刺激性。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>①抑菌剂项 PDF 作「一般不得加入抑菌剂」，规范表述为「静脉输液及椎管内、硬膜外、脑池内注射剂不得加入抑菌剂」；②等渗调节剂项列出的「磷酸盐缓冲对」属缓冲剂，等渗调节剂常用代表为氯化钠、葡萄糖、甘油。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>pH</b>：调pH·保稳定·减刺激（盐酸·NaOH·枸橼酸缓冲对）</div><div class="kline"><b>抗氧</b>：抑制氧化（亚硫酸氢钠·焦亚硫酸钠偏酸；硫代硫酸钠偏碱）</div><div class="kline"><b>络合</b>：消除金属催化（EDTA-2Na·依地酸钙钠）</div><div class="kline"><b>等渗</b>：防溶血·防疼痛（NaCl·葡萄糖·甘油）</div><div class="kline"><b>抑菌</b>：仅多剂量·抑微生物（苯甲醇·苯酚；静滴·椎管·硬膜外·脑池禁用）</div></div>
+        </td>
+      </tr>
+      <tr id="q10">
+        <td class="no"><a href="#q10">Q10</a></td>
+        <td class="title">湿法制粒的工艺流程及注意事项</td>
+        <td class="prob">25%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①流程：原料粉碎、过筛→主药与辅料混合→加黏合剂制软材→制湿颗粒→湿颗粒干燥→干颗粒整粒→加润滑剂等总混→压片。</div><div class="pt">②软材标准：握之成团、轻压即散；过湿则颗粒硬、粒粗，影响崩解溶出；过干则颗粒松散、细粉多，易松片裂片。</div><div class="pt">③注意事项：黏合剂种类与用量；干燥温度与时间（防热敏分解、变色、表面硬化）及颗粒含水量；颗粒粒度、流动性、可压性；整粒后加润滑剂与外加崩解剂。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）工艺流程（5分）</div><p>湿法制粒是将药物与辅料混合后加入黏合剂，制成湿颗粒，经干燥、整粒后压片的最常用片剂制备方法，其基本流程为：</p><p>原料粉碎、过筛→主药与辅料混合→加入黏合剂制备软材→制湿颗粒（摇摆式制粒或高速搅拌制粒等）→湿颗粒干燥→干颗粒整粒→加入润滑剂等总混→压片。</p><p>该工艺制得的颗粒粒度均匀、流动性与可压性较好，能有效改善细粉直接压片时存在的流动性差、含量不均等问题。</p><div class="sec-h">（二）软材的判断标准（2分）</div><p>软材质量是制粒成败的关键，经典判断标准为「握之成团，轻压即散」：手握软材能结成团块，轻压或手指轻捻即可散开。黏合剂用量过多、软材过湿，会使颗粒过硬、粒度粗大、影响崩解与溶出；黏合剂不足、软材过干，则颗粒松散、细粉多，压片时易松片、裂片。</p><div class="sec-h">（三）工艺注意事项（3分）</div><p>①控制黏合剂的种类与用量：根据药物与辅料的性质、物料的润湿情况选择适宜黏合剂，避免颗粒过硬；</p><p>②控制干燥温度与时间：干燥温度不宜过高，防止热敏性药物分解、变色或颗粒表面硬化；干燥后颗粒含水量应控制在适宜范围；</p><p>③控制颗粒粒度、流动性与可压性：整粒后颗粒粗细均匀，细粉比例适当，保证压片时片重差异小、片面光洁；</p><p>④整粒后再加入润滑剂与外加崩解剂，避免润滑剂过多影响崩解。</p></div></details>
+          
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>流程</b>：粉碎过筛→混合→制软材→制粒→干燥→整粒→总混→压片</div><div class="kline"><b>软材</b>：握之成团·轻压即散（过湿颗粒硬·过干细粉多）</div><div class="kline"><b>注意</b>：黏合剂用量·干燥温度/时间（防热敏分解·表面硬化）·含水量·粒度/流动性/可压性·整粒后加润滑剂与外加崩解剂</div></div>
+        </td>
+      </tr>
+      <tr id="q19">
+        <td class="no"><a href="#q19">Q19</a></td>
+        <td class="title">缓控释制剂的分类及释药原理</td>
+        <td class="prob">25%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①骨架型：亲水凝胶骨架（遇水成凝胶层，药物经凝胶层扩散）；溶蚀性骨架（蜡质、脂肪酸类逐渐溶蚀）；不溶性骨架（经骨架孔隙扩散，骨架完整排出）；多呈一级释放。</div><div class="pt">②膜控型：微孔膜包衣（致孔剂形成微孔通道，经孔道扩散）；致密膜包衣（经膜本身扩散）；调节膜材组成与厚度控速。</div><div class="pt">③渗透泵型：片芯（药物+渗透活性物质）+半透膜+激光释药小孔；渗透压差驱动，恒速泵出，零级释放，不受胃肠道pH、蠕动与食物影响。</div><div class="pt">④胃滞留型：漂浮、膨胀、黏附，延长胃内滞留时间。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）骨架型缓控释制剂（3分）</div><p>药物包埋或分散在不同类型的骨架材料中，药物通过骨架扩散或骨架溶蚀释放。①亲水凝胶骨架：骨架材料遇水形成凝胶层，药物经凝胶层扩散释放；②溶蚀性骨架：蜡质、脂肪酸类骨架在体液中逐渐溶蚀，药物随之释放；③不溶性骨架：骨架为水不溶性高分子，药物经骨架孔隙扩散释放，骨架完整排出。骨架型制剂多呈一级释放特征。</p><div class="sec-h">（二）膜控型缓控释制剂（2分）</div><p>药物（颗粒、小丸或片芯）外包一层具有特定通透性的聚合物膜。①微孔膜包衣：膜中含有水溶性致孔剂，体液渗入形成微孔通道，药物经孔道扩散；②致密膜包衣：药物经聚合物膜本身扩散或膜中通道释放；通过调节膜材料组成与厚度控制释药速率。</p><div class="sec-h">（三）渗透泵型控释制剂（3分）</div><p>由片芯（药物+渗透活性物质）、半透膜包衣和激光释药小孔组成。体液经半透膜渗入片芯，溶解药物并形成高渗溶液，在膜内外渗透压差驱动下，药液经释药小孔恒速泵出。其释药速率基本不受胃肠道pH、蠕动与食物影响，属于典型的零级（恒速）释放，血药浓度平稳，是控释制剂的代表类型。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>PDF 详细答案只写了骨架型、膜控型、渗透泵型三部分，合计仅 8 分（3+2+3）；采分点中的「胃滞留型：漂浮、膨胀、黏附」及「释药：一级/零级」未在详细答案中展开，答题时应补上胃滞留型（2分）。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>骨架型</b>：亲水凝胶（扩散）·溶蚀·不溶（孔隙扩散）→一级</div><div class="kline"><b>膜控型</b>：微孔膜（孔道扩散）·致密膜（膜扩散）</div><div class="kline"><b>渗透泵</b>：片芯＋半透膜＋小孔，渗透压差驱动→零级</div><div class="kline"><b>胃滞留</b>：漂浮·膨胀·黏附</div></div>
+        </td>
+      </tr>
+      <tr id="q1">
+        <td class="no"><a href="#q1">Q1</a></td>
+        <td class="title">片剂的分类及特点</td>
+        <td class="prob">22%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①分类：普通片、包衣片（糖衣片/薄膜衣片）、咀嚼片、分散片、口腔崩解片、缓释片、控释片、肠溶片（即肠溶衣片）。</div><div class="pt">②优点：剂量准确；固体剂型，化学稳定性好；机械化、自动化程度高、成本低；体积小，携带贮存服用方便；缓控释片血药浓度平稳、减少峰谷与服药次数。</div><div class="pt">③缺点：需吞咽，吞咽困难者、幼儿及昏迷患者不便；缓释片、控释片、肠溶片一般不可掰开、嚼碎或研粉，否则破坏结构致药物突释。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）片剂的分类（4分）</div><p>片剂系指药物与适宜的辅料混匀压制而成的圆片状或异形片状的固体制剂。按结构、给药方式与释放特性，通常分为以下几类：</p><p>①普通片（素片）：药物与辅料混合后直接压制而成，是最基础、应用最广的片剂；</p><p>②包衣片：在片芯外包上衣膜，又可分为糖衣片、薄膜衣片和肠溶衣片，分别起到保护、掩味或肠溶定位释放的作用；</p><p>③咀嚼片：需在口中嚼碎后咽下，适合儿童、吞咽困难者及胃部需要快速崩解的药物；</p><p>④分散片：遇水可迅速崩解并均匀分散成混悬液，可直接吞服，也可分散于水中服用；</p><p>⑤口腔崩解片（口含片/口腔速溶片）：无需用水，在口腔内遇唾液即迅速崩解或溶解；</p><p>⑥缓释片、⑦控释片：通过处方与工艺控制药物缓慢、平稳释放，减少给药次数；</p><p>⑧肠溶片：外包肠溶衣，在胃液中不崩解，到达肠道后才溶解释药，可避免药物被胃酸破坏或对胃产生刺激。</p><div class="sec-h">（二）片剂的优点（4分）</div><p>①剂量准确，含量差异较小，片重差异可通过工艺与质量检查加以控制；</p><p>②为固体剂型，药物受空气、光线、水分影响较小，化学稳定性较好；</p><p>③生产机械化、自动化程度高，产量大、成本较低，便于大规模工业化生产；</p><p>④体积小，携带、运输、贮存和服用均较方便；</p><p>⑤缓释、控释片剂可使血药浓度平稳，减少峰谷现象，降低不良反应，并减少服药次数。</p><div class="sec-h">（三）片剂的缺点（2分）</div><p>①片剂需经吞咽，对吞咽困难患者、幼儿及昏迷患者使用不便；</p><p>②缓释片、控释片和肠溶片一般不可掰开、嚼碎或研粉服用，否则会破坏其缓控释或肠溶结构，造成药物突释。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>PDF 详细答案将「口腔崩解片」括注为「口含片/口腔速溶片」——口含片属另一剂型（口内含化），规范表述只写「口腔崩解片」；「包衣片」已含肠溶衣片，又单列「肠溶片」属分类维度交叉，宜注明「肠溶片即肠溶衣片」；分类未列泡腾片、含片、舌下片，可按需补充。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>分类</b>：普通片·包衣片·肠溶片·咀嚼片·分散片·口腔崩解片·缓释片·控释片</div><div class="kline"><b>优点</b>：剂量准确·化学稳定性好·成本低·携带方便·缓控释平稳峰谷</div><div class="kline"><b>缺点</b>：吞咽困难（幼儿/昏迷）·缓控释与肠溶片不可掰开嚼碎研粉</div></div>
+        </td>
+      </tr>
+      <tr id="q3">
+        <td class="no"><a href="#q3">Q3</a></td>
+        <td class="title">注射剂的分类及质量要求</td>
+        <td class="prob">22%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①分类：溶液型、乳剂型、混悬型、注射用无菌粉末（粉针、冻干粉针）。</div><div class="pt">②质量要求：无菌；无热原（细菌内毒素）；可见异物与不溶性微粒符合限度；pH适宜（尽量接近血液pH）；渗透压等渗或接近等渗；主药含量、有关物质符合规定。</div><div class="pt">③特点：直接注入组织或血液，起效迅速、可用于急救；可肌内、皮下、静脉或病灶局部注射，实现定位给药；适合不能口服、胃肠吸收不良、呕吐、吞咽困难或昏迷患者。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）注射剂的分类（4分）</div><p>注射剂系指药物与适宜的溶剂或分散介质制成的供注入体内的无菌制剂，按分散系统与形态可分为：</p><p>①溶液型注射剂：药物溶解于溶剂中形成的澄明溶液，是最常见的类型；</p><p>②乳剂型注射剂：水不溶性液体药物或油性药物，经乳化形成O/W或W/O型乳浊液；</p><p>③混悬型注射剂：难溶性固体药物以微粒状态分散于介质中，一般供肌内注射；</p><p>④注射用无菌粉末（粉针、冻干粉针）：药物经无菌操作分装于安瓿或西林瓶中，临用前以适宜溶剂溶解或混悬后注射，适合在水溶液中不稳定的药物。</p><div class="sec-h">（二）注射剂的质量要求（4分）</div><p>①无菌：制剂中不得含有活的微生物；</p><p>②无热原（无细菌内毒素）：特别是静脉输液和大剂量注射剂必须检查热原；</p><p>③可见异物与不溶性微粒符合药典限度规定，澄明度合格；</p><p>④具有适宜的pH，一般尽量接近血液pH，以减少对机体的刺激性；</p><p>⑤渗透压应与血浆等渗或接近等渗，避免引起溶血或局部疼痛；</p><p>⑥主药含量、有关物质符合规定。</p><div class="sec-h">（三）注射剂的剂型特点（2分）</div><p>①药物直接注入组织或血液，起效迅速，可用于急救；</p><p>②可通过肌内、皮下、静脉或病灶局部注射，实现定位给药；</p><p>③适合不能口服给药、胃肠道吸收不良、呕吐、吞咽困难或处于昏迷状态的患者。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>「无热原（无细菌内毒素）」把两者等同并不严谨：细菌内毒素是热原的主要来源，药典检查项表述为「热原或细菌内毒素检查」，答题写「无热原或细菌内毒素」更稳妥。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>分类</b>：溶液型·乳剂型·混悬型·无菌粉末（粉针/冻干粉针）</div><div class="kline"><b>质量</b>：无菌·无热原（内毒素）·可见异物·不溶性微粒·pH·渗透压·含量</div><div class="kline"><b>特点</b>：速效急救·定位给药·不宜口服者</div></div>
+        </td>
+      </tr>
+      <tr id="q11">
+        <td class="no"><a href="#q11">Q11</a></td>
+        <td class="title">压片常见问题及原因</td>
+        <td class="prob">22%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①裂片/松片：压力过小或加压时间短；黏合剂不足或不当；细粉多、弹性复原率大；含水量不当；冲模异常。</div><div class="pt">②黏冲：颗粒含水量偏高；润滑剂不足或未混匀；冲头粗糙、磨损或有油污；环境湿度过高。</div><div class="pt">③崩解迟缓：崩解剂不足或选择不当；黏合剂过强或过量；压力过大孔隙率低；疏水性润滑剂过多；颗粒过硬。</div><div class="pt">④溶出超限：晶型、粒度不利；药物疏水性强；黏合剂、润滑剂阻碍；片剂过硬、孔隙率小；干燥过度形成硬壳。</div><div class="pt">⑤含量不均匀：密度差异大混合不匀；流动性差、粒度悬殊致片重差异大；充填不均匀；小剂量药物未混匀。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）裂片与松片（2分）</div><p>裂片系指片剂从腰部或顶部裂开；松片系指片剂硬度不足、质地疏松。主要原因：①压片压力过小或加压时间过短；②黏合剂用量不足或选择不当，物料黏性差；③物料中细粉过多、弹性复原率大，压片解除压力后内应力释放导致裂片；④颗粒含水量不当；⑤冲模形状、加料器状态异常。</p><div class="sec-h">（二）黏冲（2分）</div><p>系指颗粒黏附在冲头或模孔内壁上，造成片剂表面出现凹陷、划痕或粗糙。主要原因：①颗粒含水量偏高；②润滑剂用量不足或混合不均匀；③冲头表面粗糙、磨损或有油污；④环境湿度过高。</p><div class="sec-h">（三）崩解迟缓（2分）</div><p>系指片剂超过规定崩解时限仍不崩解。主要原因：①崩解剂用量不足或崩解剂种类选择不当；②黏合剂黏性过强、用量过大；③压片压力过大，片剂孔隙率降低、水分难以渗入；④疏水性润滑剂（如硬脂酸镁）用量过多；⑤颗粒过硬。</p><div class="sec-h">（四）溶出超限（2分）</div><p>系指药物在规定时间内溶出量不符合要求。主要原因：①药物晶型、粒度不利于溶出；②药物疏水性强；③处方中黏合剂、润滑剂等阻碍溶出；④片剂过硬、孔隙率过小；⑤颗粒干燥过度形成硬壳。</p><div class="sec-h">（五）含量不均匀（2分）</div><p>主要原因：①主药与辅料密度差异大，混合不均匀；②颗粒流动性差、粒度相差悬殊，造成片重差异大；③加料器充填不均匀；④小剂量药物未充分混匀。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>PDF 仅列 5 类常见问题；花斑/麻面、叠片、片重差异超限等未列，可按需补充。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>裂片/松片</b>：压力·黏合剂·弹性复原·含水量·冲模</div><div class="kline"><b>黏冲</b>：含水量·润滑剂·冲头·湿度</div><div class="kline"><b>崩解迟缓</b>：崩解剂·黏合剂·压力·疏水润滑剂·颗粒过硬</div><div class="kline"><b>溶出超限</b>：晶型/粒径·疏水性·孔隙率·硬壳</div><div class="kline"><b>含量不均</b>：混合·流动性·充填·小剂量</div></div>
+        </td>
+      </tr>
+      <tr id="q13">
+        <td class="no"><a href="#q13">Q13</a></td>
+        <td class="title">注射剂的制备工艺</td>
+        <td class="prob">22%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①流程（小容量溶液型）：原辅料与注射用水准备→配液（浓配/稀配）→加活性炭吸附脱色、吸附热原与杂质→滤过（粗滤—精滤至澄明）→灌封→灭菌→检漏→灯检→印字包装。</div><div class="pt">②关键要点：安瓿/西林瓶清洗、干燥灭菌；易氧化药液充N₂或CO₂；严控pH、浓度、澄明度并测含量；全程无菌操作、控制热原与微生物；选适宜灭菌条件；灯检剔除可见异物。</div><div class="pt">③无菌粉末：无菌配液→过滤除菌→无菌分装→冷冻干燥或无菌干燥→密封，全程无菌环境。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）工艺流程（6分）</div><p>以小容量溶液型注射剂为例，基本工艺流程为：原辅料准备与注射用水制备→配液（浓配或稀配）→加入活性炭吸附脱色、吸附热原与杂质→滤过（粗滤—精滤，至澄明）→灌封（药液灌入安瓿或西林瓶后立即熔封/轧盖）→灭菌→检漏→灯检（目检或自动异物检查）→印字包装。</p><p>注射用无菌粉末则经无菌配液、过滤除菌、无菌分装、冷冻干燥或无菌干燥后密封，整个分装过程在无菌环境下完成。</p><div class="sec-h">（二）关键工艺要点（4分）</div><p>①容器处理：安瓿、西林瓶需经清洗、干燥灭菌，保证洁净；</p><p>②易氧化药物在灌封前或灌封过程中充入氮气或二氧化碳等惰性气体，置换药液与容器空间中的氧气；</p><p>③严格控制药液pH、浓度与澄明度，配液后需经含量测定；</p><p>④全程控制热原与微生物污染，关键工序在洁净等级符合要求的环境中按无菌操作要求进行；</p><p>⑤选择适宜的灭菌方法与灭菌条件，保证灭菌彻底且不破坏药物；</p><p>⑥灯检逐支检查可见异物，剔除不合格品。</p></div></details>
+          
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>流程</b>：配液→活性炭吸附→滤过→灌封→灭菌→检漏→灯检→印字包装</div><div class="kline"><b>要点</b>：容器洗净灭菌·充N₂/CO₂·控pH/浓度/澄明度·无菌与热原·灭菌条件</div><div class="kline"><b>无菌粉末</b>：除菌过滤→无菌分装→冻干/干燥→密封</div></div>
+        </td>
+      </tr>
+      <tr id="q15">
+        <td class="no"><a href="#q15">Q15</a></td>
+        <td class="title">注射剂的质量检查项目</td>
+        <td class="prob">22%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①安全性：无菌检查；热原/细菌内毒素检查（家兔法/鲎试剂法，静脉用及大剂量注射剂必查）。</div><div class="pt">②澄明度与微粒：可见异物（规定光照下目视或仪器检查）；不溶性微粒（光阻法或显微计数法，静脉注射剂）。</div><div class="pt">③理化性质：pH、渗透压、装量、色泽/性状。</div><div class="pt">④含量与杂质：主药含量、有关物质；必要时重金属、异常毒性、降压物质、过敏试验等专项检查。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）安全性检查（3分）</div><p>①无菌检查：注射剂不得含有活的微生物，按药典无菌检查法进行检查；②热原或细菌内毒素检查：静脉用、大剂量注射剂必须检查，热原进入机体可引起发热、寒战等反应；细菌内毒素试验为鲎试剂法，热原检查为家兔法。</p><div class="sec-h">（二）澄明度与微粒检查（2.5分）</div><p>①可见异物检查：在规定光照条件下目视或仪器检查药液中存在的玻璃屑、纤维、色点、白点等外来异物；②不溶性微粒检查：对静脉注射剂，用光阻法或显微计数法检查药液中不溶性微粒的大小与数量，防止微粒进入血管引起微血管栓塞、血栓或局部刺激。</p><div class="sec-h">（三）理化性质检查（2分）</div><p>①pH检查：控制药液pH在适宜范围，减少刺激性并保证稳定性；②渗透压检查：等渗或接近等渗；③装量检查：保证每支（瓶）药液装量符合规定；④色泽、颜色等性状检查。</p><div class="sec-h">（四）含量与杂质检查（2.5分）</div><p>①主药含量测定：应在标示量规定范围内；②有关物质检查：控制原料带入杂质及贮存过程中产生的降解产物；③必要时进行重金属、异常毒性、降压物质、过敏试验等专项检查。</p></div></details>
+          
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline">无菌·热原/内毒素（家兔法/鲎试剂法）</div><div class="kline">可见异物·不溶性微粒（光阻法/显微计数法）</div><div class="kline">pH·渗透压·装量</div><div class="kline">含量·有关物质（必要时重金属·异常毒性·降压·过敏）</div></div>
+        </td>
+      </tr>
+      <tr id="q8">
+        <td class="no"><a href="#q8">Q8</a></td>
+        <td class="title">乳剂的乳化剂分类及选择</td>
+        <td class="prob">20%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①天然乳化剂：阿拉伯胶、西黄蓍胶、明胶、卵磷脂、胆固醇；安全性高，但乳化力较弱、用量大。</div><div class="pt">②合成表面活性剂：阴离子（SDS、肥皂类）；非离子（吐温多O/W、司盘多W/O、泊洛沙姆）；乳化力强、用量少、HLB可调，注意毒性刺激。</div><div class="pt">③固体微粒乳化剂：氢氧化镁/铝/二氧化硅（亲水→O/W）；氢氧化钙/锌（亲油→W/O）。</div><div class="pt">④选择：按乳剂类型匹配HLB；给药途径（低毒低刺激）；配伍相容；必要时混合乳化剂。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）天然乳化剂（3分）</div><p>由天然动植物来源的高分子或磷脂类物质组成，安全性高、刺激性小，一般能形成黏稠的界面膜而稳定乳滴；但其乳化能力相对较弱，用量较大，常需与其他乳化剂配合使用。常用：阿拉伯胶、西黄蓍胶、明胶、卵磷脂、胆固醇、杏树胶等。其中卵磷脂既是乳化剂，又可作为脂质双分子膜材料。</p><div class="sec-h">（二）合成表面活性剂（3分）</div><p>由亲水基团与亲油基团组成，能显著降低油水界面张力，乳化能力强、用量少，HLB值可调，可通过HLB值匹配配制O/W型或W/O型乳剂；使用时应注意其毒性、刺激性与给药途径。常用：</p><p>①阴离子型：十二烷基硫酸钠（SDS）、肥皂类；</p><p>②非离子型：吐温类（聚山梨酯，多为O/W型）、司盘类（山梨醇酐脂肪酸酯，多为W/O型）、泊洛沙姆等。</p><div class="sec-h">（三）固体微粒乳化剂（2分）</div><p>由不溶性固体微细粉末组成，能在油水界面上聚集形成一层固体粉末膜，阻碍乳滴合并，从而稳定乳剂；适用于较粗大的乳滴体系。常用：氢氧化镁、氢氧化铝、二氧化硅（亲水，易形成O/W型）；氢氧化钙、氢氧化锌（亲油，易形成W/O型）等。</p><div class="sec-h">（四）乳化剂的选择原则（2分）</div><p>①根据所需乳剂类型（O/W或W/O），结合乳化剂的HLB值进行匹配；②考虑给药途径（口服、外用、注射），选择毒性低、刺激性小的乳化剂；③考察乳化剂与处方中药物及其他辅料的配伍相容性；④必要时使用混合乳化剂，调整HLB值并形成更牢固的复合界面膜，提高乳剂稳定性。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>「胆固醇」在乳化剂分类中多作辅助乳化剂/脂质膜材，PDF 归入天然乳化剂，此处按原文保留。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>天然</b>：阿拉伯胶·西黄蓍胶·明胶·卵磷脂（安全但乳化力弱·用量大）</div><div class="kline"><b>合成</b>：SDS·吐温（O/W）·司盘（W/O）·泊洛沙姆（乳化强·用量少·HLB可调）</div><div class="kline"><b>固体</b>：氢氧化镁/铝/硅（O/W）·氢氧化钙/锌（W/O）</div><div class="kline"><b>选择</b>：HLB·乳剂类型·毒性刺激性·配伍·混合乳化剂</div></div>
+        </td>
+      </tr>
+      <tr id="q9">
+        <td class="no"><a href="#q9">Q9</a></td>
+        <td class="title">混悬剂的稳定剂及作用</td>
+        <td class="prob">20%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①助悬剂：增加介质黏度、在微粒表面形成水化膜；低分子（糖浆、甘油）、高分子（HPMC、CMC-Na、MC、阿拉伯胶、西黄蓍胶、海藻酸钠）。</div><div class="pt">②润湿剂：降低固液界面张力、排出微粒间空气，防漂浮团聚；吐温类、泊洛沙姆、乙醇、甘油。</div><div class="pt">③絮凝剂/反絮凝剂：电解质改变ζ电位；絮凝剂使ζ电位适当降低，形成疏松絮凝物（沉降体积大、不结块、振摇再分散）；反絮凝剂使ζ电位绝对值升高，减少聚集、防结饼。</div><div class="pt">④其他与评价：防腐剂、矫味剂、着色剂；重点评价沉降体积比（F）、再分散性，必要时查微粒大小、絮凝度。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）助悬剂（3分）</div><p>作用：增加分散介质（水相）的黏度，降低固体微粒的沉降速度，并在微粒周围形成水化膜，阻止微粒聚集黏结，使沉降物疏松、易于再分散。常用：低分子助悬剂如糖浆、甘油；高分子助悬剂如羟丙甲纤维素（HPMC）、羧甲基纤维素钠（CMC-Na）、甲基纤维素（MC）、阿拉伯胶、西黄蓍胶、海藻酸钠等。</p><div class="sec-h">（二）润湿剂（3分）</div><p>作用：疏水性药物表面为空气所润湿，难以被水相浸湿；润湿剂可降低固液界面张力，使介质迅速润湿药物微粒表面，排出微粒间空气，避免微粒漂浮、团聚。常用：表面活性剂如吐温类、泊洛沙姆；润湿性能良好的溶剂如乙醇、甘油等。</p><div class="sec-h">（三）絮凝剂与反絮凝剂（2分）</div><p>多为电解质，通过改变微粒表面的ζ电位发挥作用。①絮凝剂：加入后使微粒ζ电位适当降低，微粒间斥力减弱，形成疏松的絮状聚集体；沉降体积较大，沉降后不结块，经振摇即可再分散，是混悬剂所需的理想状态；②反絮凝剂：加入后使ζ电位升高，微粒相互排斥，减少聚集；常用于防止微粒在贮存中结饼。二者选择与用量需通过ζ电位测定确定。</p><div class="sec-h">（四）其他辅料与质量评价（2分）</div><p>根据需要加入防腐剂（防止微生物生长）、矫味剂、着色剂等；混悬剂的重点质量评价指标为沉降体积比（F）与再分散性，必要时检查微粒大小分布、絮凝度等。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>「反絮凝剂使ζ电位升高」宜表述为「使ζ电位绝对值升高」（ζ电位为负值）；絮凝剂则是使ζ电位绝对值降低。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>助悬</b>：增黏度·水化膜·易再分散（糖浆·甘油·HPMC·CMC-Na·阿拉伯胶）</div><div class="kline"><b>润湿</b>：降界面张力·排空气·防漂浮团聚（吐温·泊洛沙姆·乙醇·甘油）</div><div class="kline"><b>絮凝/反絮凝</b>：电解质调ζ电位（絮凝→疏松易再分散；反絮凝→防结饼）</div><div class="kline"><b>其他</b>：防腐·矫味·着色；评价：F·再分散性·微粒大小·絮凝度</div></div>
+        </td>
+      </tr>
+      <tr id="q12">
+        <td class="no"><a href="#q12">Q12</a></td>
+        <td class="title">包衣的类型、作用及包衣液组成</td>
+        <td class="prob">20%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①类型：糖包衣——隔离层→粉衣层→糖衣层→有色糖衣层→打光；薄膜包衣——按释放特性分胃溶型、肠溶型、缓释型，为工业化主流。</div><div class="pt">②作用：防潮、避光、隔绝空气；掩味；隔离药物与胃黏膜、减少刺激；肠溶定位（护药、护胃）；缓控释、平稳血药浓度；改善外观、便于识别。</div><div class="pt">③薄膜包衣液组成：成膜材料（HPMC、丙烯酸树脂、EC、CAP）；增塑剂（甘油、丙二醇、PEG、蓖麻油）；着色剂/遮光剂（色素、氧化铁、二氧化钛）；溶剂（乙醇、水或混合溶剂）；必要时加分散剂、消泡剂。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）包衣的类型（4分）</div><p>1. 糖包衣：在片芯外层依次包制，工序为隔离层（先包一层不透水的衣膜，防止糖浆浸入片芯）→粉衣层（用糖浆与滑石粉逐步消除片芯棱角）→糖衣层（使衣层光滑细腻）→有色糖衣层（着色）→打光（虫蜡抛光，增加光泽与防潮性）。</p><p>2. 薄膜包衣：在片芯表面形成一层薄而坚韧的高分子薄膜，是目前工业化生产的主流；按释放特性又可分为胃溶型薄膜衣、肠溶型薄膜衣和缓释型薄膜衣。</p><div class="sec-h">（二）包衣的作用（3分）</div><p>①防潮、避光、隔绝空气，提高药物稳定性；②掩盖药物的不良嗅味，改善服药依从性；③隔离药物与胃黏膜，减少刺激性；④肠溶包衣在胃酸中不溶解、在肠道中崩解释放，可避免药物被胃酸破坏并保护胃；⑤缓释/控释包衣控制药物释放速度，平稳血药浓度；⑥改善片剂外观，便于识别。</p><div class="sec-h">（三）薄膜包衣液的组成（3分）</div><p>①成膜材料：HPMC（羟丙甲纤维素，胃溶型最常用）、丙烯酸树脂类（胃溶或肠溶型）、乙基纤维素（EC，缓释型）、醋酸纤维素酞酸酯（CAP，肠溶型）等；②增塑剂：甘油、丙二醇、聚乙二醇、蓖麻油等，提高膜的柔韧性、降低成膜温度；③着色剂与遮光剂：色素、氧化铁、二氧化钛等，改善外观并避光；④溶剂：乙醇、水或二者混合溶剂；必要时加入分散剂、消泡剂等。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>「隔离层（先包一层不透水的衣膜）」表述偏绝对：隔离层常用明胶浆、阿拉伯胶浆等，作用是防止糖浆中水分渗入片芯，宜写「包隔离层（如明胶浆、阿拉伯胶浆）以隔绝水分」。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>糖包衣</b>：隔离→粉衣→糖衣→色衣→打光</div><div class="kline"><b>薄膜包衣</b>：胃溶·肠溶·缓释</div><div class="kline"><b>作用</b>：防潮避光·掩味·隔胃减刺激·肠溶定位·缓控释·改善外观</div><div class="kline"><b>包衣液</b>：成膜（HPMC/丙烯酸树脂/EC/CAP）＋增塑（甘油/PEG/蓖麻油）＋着色遮光（色素/氧化铁/二氧化钛）＋溶剂（乙醇/水）</div></div>
+        </td>
+      </tr>
+      <tr id="q14">
+        <td class="no"><a href="#q14">Q14</a></td>
+        <td class="title">片剂的质量评价项目</td>
+        <td class="prob">20%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①外观：完整光洁、色泽均匀，无斑点、麻面、龟裂、掉粉；包衣片色泽一致、衣膜完整、无粘连。</div><div class="pt">②重量差异：每片重量与平均片重之差不超过规定限度。</div><div class="pt">③硬度与脆碎度：硬度反映抗压能力；脆碎度反映运输贮存中抗摩擦、抗振动能力。</div><div class="pt">④崩解时限：普通片、糖衣片、薄膜衣片、肠溶片等按药典规定时限全部崩解。</div><div class="pt">⑤溶出度（释放度）：难溶性药物及缓控释、肠溶片必查，是评价内在质量的关键项目。</div><div class="pt">⑥含量均匀度：小剂量或药效强、剂量差异影响显著的片剂。</div><div class="pt">⑦主药含量与微生物限度：含量在标示量规定范围内；口服片查微生物限度，不得检出控制菌。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）外观性状（1.5分）</div><p>片剂表面应完整光洁、色泽均匀，无斑点、麻面、龟裂、掉粉等缺陷；包衣片应色泽一致、衣膜完整、无粘连。外观检查是最基础的质量控制项目。</p><div class="sec-h">（二）重量差异（1.5分）</div><p>控制每片片重与标示片重之间的偏差，间接反映主药含量的均匀程度；按药典规定取样称重，超出重量差异限度的片数不得超过规定比例。</p><div class="sec-h">（三）硬度与脆碎度（1.5分）</div><p>硬度反映片剂的抗压能力，硬度不足易松片、裂片；脆碎度检查片剂在运输、贮存过程中抗摩擦、抗振动的能力，脆碎度应符合药典规定限度。</p><div class="sec-h">（四）崩解时限（1.5分）</div><p>模拟胃肠道条件，测定片剂全部崩解溶散并通过筛网所需时间；普通片、糖衣片、薄膜衣片、肠溶片等均有相应的崩解时限规定，是片剂释放行为的重要体外指标。</p><div class="sec-h">（五）溶出度（释放度）（1.5分）</div><p>对难溶性药物及缓控释、肠溶片剂，需测定药物在规定介质与条件下的溶出（释放）量与溶出速率；溶出度与体内吸收存在相关性，是评价制剂内在质量的关键项目。</p><div class="sec-h">（六）含量均匀度（1分）</div><p>用于小剂量或药效强、剂量差异影响显著的片剂，控制每片主药含量的均匀程度；含量均匀度合格可避免片间含量差异过大导致的用药安全问题。</p><div class="sec-h">（七）主药含量与微生物限度（1.5分）</div><p>按药典方法测定主药含量，应在标示量规定范围内；口服片剂一般需检查微生物限度，不得检出规定的控制菌。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>「重量差异：控制每片片重与标示片重之间的偏差」表述有误——药典重量差异是每片重量与「平均片重」比较（先求20片平均片重，再逐片比较），不是与标示片重比较。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline">外观（完整光洁）·重量差异（与平均片重比）</div><div class="kline">硬度（抗压）·脆碎度（抗摩擦振动）</div><div class="kline">崩解时限（全部崩解）·溶出度/释放度（难溶药·缓控释·肠溶）</div><div class="kline">含量均匀度（小剂量·强效）·主药含量</div><div class="kline">微生物限度</div></div>
+        </td>
+      </tr>
+      <tr id="q2">
+        <td class="no"><a href="#q2">Q2</a></td>
+        <td class="title">胶囊剂的分类及特点</td>
+        <td class="prob">18%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①分类：硬胶囊——明胶空心囊壳，充填粉末、颗粒、小片或微丸；软胶囊（胶丸）——囊壳为明胶+甘油+水，内容物多为油类、油溶液或混悬液，滴制或压制法制备。</div><div class="pt">②优点：掩味；隔绝空气、湿气、光线，提高稳定性；剂量准确；胃肠崩解快、吸收好，生物利用度一般高于同处方片剂；可装不同释药微丸制成缓控释、肠溶胶囊。</div><div class="pt">③不宜：水溶液或稀乙醇溶液；易风化、吸湿性强；醛类；刺激性强的药物。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）胶囊剂的分类与结构（4分）</div><p>胶囊剂系指将药物（或加有辅料）充填于空心硬质胶囊壳或密封于弹性软质胶囊壳中制成的固体制剂，主要分为硬胶囊剂与软胶囊剂两类。</p><p>①硬胶囊剂：由明胶（或适宜的药用高分子材料）制成空心两节套合的硬胶囊壳，内部充填药物粉末、颗粒、小片或微丸等固体物料；</p><p>②软胶囊剂（胶丸）：囊壳由明胶、甘油（增塑剂）和水三者组成，具有良好的可塑性与弹性，内部多充填油类药物、油溶液或药物在油中的混悬液，可采用滴制法或压制法制备。</p><div class="sec-h">（二）胶囊剂的优点（4分）</div><p>①囊壳将药物密封，可掩盖药物的不良嗅味，改善患者服药依从性；</p><p>②药物与外界空气、湿气、光线隔绝，有利于提高药物的化学稳定性；</p><p>③剂量准确，充填量易于控制；</p><p>④胶囊壳在胃肠道中溶解较快，药物释放后吸收较好，一般情况下其生物利用度高于同处方的片剂；</p><p>⑤可通过装入不同释放特性的颗粒或微丸，制成缓释、控释或肠溶胶囊。</p><div class="sec-h">（三）胶囊剂的局限性（不宜制成胶囊的药物）（2分）</div><p>①药物的水溶液或稀乙醇溶液不宜充填胶囊，可使明胶囊壳软化、溶解而渗漏；</p><p>②易风化药物可使囊壳软化变形；吸湿性强的药物可使囊壳干燥失水、变脆开裂；</p><p>③醛类药物可使明胶蛋白质变性交联，影响囊壳溶解；</p><p>④刺激性强、易导致胃黏膜损伤的药物一般也不宜制成普通口服胶囊。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>①「囊壳由明胶、甘油和水三者组成」宜补充「可另加防腐剂、遮光剂、色素等」；②局限性未列「易溶性药物（如氯化钠、溴化钾）」和「有机溶剂」，教材常列为不宜制胶囊的情形。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>硬胶囊</b>：明胶壳＋粉末/颗粒/小片/微丸</div><div class="kline"><b>软胶囊</b>：明胶＋甘油＋水，装油类/混悬液，滴制/压制</div><div class="kline"><b>优点</b>：掩味·隔绝氧湿光·剂量准·吸收好·可缓控释/肠溶</div><div class="kline"><b>不宜</b>：水/稀乙醇溶液·易风化·吸湿·醛类·刺激性强</div></div>
+        </td>
+      </tr>
+      <tr id="q4">
+        <td class="no"><a href="#q4">Q4</a></td>
+        <td class="title">栓剂的特点及分类</td>
+        <td class="prob">18%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①分类：按部位——直肠栓、阴道栓、尿道栓；按基质——油脂性基质（可可豆脂、半合成脂肪酸甘油酯）、水溶性基质（甘油明胶、PEG）。</div><div class="pt">②特点：局部作用（润滑、收敛、抗菌、消炎、止痒）；全身作用（直肠黏膜吸收）；可部分避免首过效应——距肛门口约2 cm，经直肠中、下静脉及肛管静脉入下腔静脉；过深（约6 cm）经直肠上静脉入门静脉；适合胃刺激大、胃中易破坏或口服吸收差者。</div><div class="pt">③质量评价：融变时限、重量差异、含量测定，必要时稠度、置换价。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）栓剂的分类（4分）</div><p>栓剂系指药物与适宜基质制成的供腔道给药的固体制剂，常温下为固体，塞入腔道后在体温下能软化、熔融或溶解于分泌液中，逐渐释放药物。</p><p>1. 按给药部位分类：①直肠栓（肛门栓），多为鱼雷形或圆锥形；②阴道栓，多为球形、卵形或鸭嘴形；③尿道栓。</p><p>2. 按基质性质分类：①油脂性基质栓剂，常温下为固体，体温下熔融，如可可豆脂、半合成脂肪酸甘油酯类；②水溶性基质栓剂，在腔道分泌液中溶解释放药物，如甘油明胶、聚乙二醇（PEG）类。</p><div class="sec-h">（二）栓剂的作用特点（4分）</div><p>①局部作用：栓剂在直肠、阴道等局部发挥润滑、收敛、抗菌、消炎、止痒等治疗作用；</p><p>②全身作用：药物经直肠黏膜吸收后进入体循环发挥全身疗效；</p><p>③避免首过效应：药物塞入距肛门口约2 cm处时，可经直肠中静脉、下静脉及肛管静脉进入下腔静脉，绕过肝脏直接进入体循环，从而部分避开肝脏首过代谢；若塞入过深（约6 cm），药物经直肠上静脉入门静脉，则仍会经过肝脏代谢；</p><p>④对胃黏膜有刺激性、在胃中易破坏或口服吸收差的药物，可考虑直肠给药。</p><div class="sec-h">（三）栓剂主要质量评价项目（2分）</div><p>融变时限（油脂性基质查熔化时限，水溶性基质查溶解时限）、重量差异、主药含量测定，必要时进行稠度、置换价等相关检查。</p></div></details>
+          
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>分类</b>：直肠栓·阴道栓·尿道栓</div><div class="kline"><b>基质</b>：油脂性（可可豆脂/半合成脂肪酸甘油酯）·水溶性（甘油明胶/PEG）</div><div class="kline"><b>特点</b>：局部（润滑·收敛·抗菌·消炎·止痒）·全身（直肠吸收）·部分避首过（2 cm入下腔；6 cm入门静脉）</div><div class="kline"><b>质评</b>：融变时限·重量差异·含量</div></div>
+        </td>
+      </tr>
+      <tr id="q5">
+        <td class="no"><a href="#q5">Q5</a></td>
+        <td class="title">软膏剂基质的分类及特点</td>
+        <td class="prob">18%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①油脂性：凡士林、羊毛脂、液状石蜡、蜂蜡、豚脂；封闭性强、吸水差、释药穿透慢；羊毛脂增吸水与渗透，常与凡士林配用。</div><div class="pt">②乳剂型：O/W型易涂布、无油腻、吸水、可水洗，需加保湿防腐剂；W/O型油腻感小、吸少量水、润滑保护好。</div><div class="pt">③水溶性：PEG、纤维素衍生物、甘油明胶；无油腻、易洗除、释药快；润滑差、易干涸，需保湿防腐。</div><div class="pt">④选择：药物性质、释药与经皮穿透、稳定性、皮肤刺激性、用药部位。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）油脂性基质（3分）</div><p>由天然或合成的油脂、类脂和烃类组成，代表品种有凡士林（黄/白凡士林）、羊毛脂、液状石蜡、蜂蜡、豚脂等。特点：润滑、封闭性强，对皮肤有软化、保护作用；但吸水性差，不易洗除，药物从基质中释放、穿透皮肤的速度较慢；适用于干燥性皮损、痂皮较多的创面；羊毛脂可增加基质的吸水性与药物的渗透性，常与凡士林配合使用。</p><div class="sec-h">（二）乳剂型基质（4分）</div><p>由油相、水相和乳化剂组成，分为O/W型（水包油）与W/O型（油包水）。</p><p>①O/W型：外相为水，易于涂布，无油腻感，能吸收创面渗出液，可被水冲洗；但由于水分易蒸发，需加入保湿剂和防腐剂，且药物释放与穿透较快；</p><p>②W/O型：外相为油，性质接近油脂性基质，油腻感较小，能吸收少量水分，润滑与保护作用较好。</p><div class="sec-h">（三）水溶性基质（2分）</div><p>由天然或合成的水溶性高分子物质组成，常用聚乙二醇（PEG）类，此外还有纤维素衍生物、甘油明胶等。特点：无油腻感，易涂布、易洗除，药物释放速度较快；但润滑作用较差，基质中水分易散失而出现干涸，需加入保湿剂并注意防腐。</p><div class="sec-h">（四）基质的选择原则（1分）</div><p>应综合考虑药物的理化性质（溶解度、油/水分配系数）、药物从基质中释放与经皮穿透的要求、制剂的稳定性、皮肤刺激性以及局部用药部位（干燥创面或渗出创面）等因素进行选择。</p></div></details>
+          
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>油脂性</b>：凡士林·羊毛脂·液状石蜡（封闭强·吸水差·释药慢）</div><div class="kline"><b>乳剂型</b>：O/W（易涂·吸水·可洗）·W/O（油腻小·吸少量水）</div><div class="kline"><b>水溶性</b>：PEG·甘油明胶（无腻易洗·易干涸）</div><div class="kline"><b>选择</b>：药物性质·释药穿透·稳定性·刺激性·部位</div></div>
+        </td>
+      </tr>
+      <tr id="q16">
+        <td class="no"><a href="#q16">Q16</a></td>
+        <td class="title">溶出度试验的设计要点</td>
+        <td class="prob">18%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①装置：转篮法、桨法、小杯法（小规格/小体积），另有流通池法。</div><div class="pt">②介质：水、0.1 mol/L盐酸、pH 4.5/6.8/7.4缓冲液；难溶药加表面活性剂；常用900 mL（小杯法250 mL），满足漏槽条件；用前脱气。</div><div class="pt">③条件：37℃±0.5℃；篮法50~100 rpm、桨法50~75 rpm；条件一经确定保持一致。</div><div class="pt">④取样检测：多时间点（如5、10、15、30、45、60 min）；方法专属灵敏（UV、HPLC）；具区分力；必要时曲线比较。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）溶出装置选择（2分）</div><p>中国药典收载的常用装置：①转篮法（篮法）；②桨法；③小杯法（适用于小规格制剂或介质用量较少的品种）；另有流通池法等。应根据片剂、胶囊剂等剂型特点、药物性质与国内外药典要求选择适宜装置。</p><div class="sec-h">（二）溶出介质（3分）</div><p>①介质种类：模拟胃肠道生理环境，根据药物溶解特性选择水、0.1 mol/L盐酸、pH 4.5、pH 6.8、pH 7.4缓冲液等；②难溶性药物可加入适量表面活性剂（如十二烷基硫酸钠、吐温类），浓度以不改变溶出机制为限；③介质体积常用900 mL（小杯法可用250 mL或更小体积），应使药物处于漏槽条件下溶出；④介质使用前需脱气，避免气泡附着于制剂表面影响溶出。</p><div class="sec-h">（三）试验条件（3分）</div><p>①温度：37℃±0.5℃，模拟人体体温；②转速：篮法一般50～100 rpm，桨法一般50～75 rpm，转速过高或过低都会人为改变溶出行为；③介质pH、表面活性剂浓度、转速一经确定，在制剂处方与工艺比较中应保持一致。</p><div class="sec-h">（四）取样点、检测方法与区分力（2分）</div><p>①合理设置多个取样时间点（如5、10、15、30、45、60 min），获得完整溶出曲线；②选择专属性强、灵敏度适宜的含量测定方法（紫外分光光度法、HPLC等）；③试验方法应具有一定的区分力，能够区分不同处方、工艺或规格制剂的溶出差异；④必要时进行溶出曲线比较，为体内外相关性研究提供依据。</p></div></details>
+          
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>装置</b>：篮法·桨法·小杯法</div><div class="kline"><b>介质</b>：水·0.1 mol/L HCl·pH 4.5/6.8/7.4·表活·900 mL·漏槽·脱气</div><div class="kline"><b>条件</b>：37℃±0.5℃·篮50~100 rpm·桨50~75 rpm</div><div class="kline"><b>取样</b>：多时间点·专属方法·区分力·曲线比较</div></div>
+        </td>
+      </tr>
+      <tr id="q17">
+        <td class="no"><a href="#q17">Q17</a></td>
+        <td class="title">药物稳定性试验与有效期</td>
+        <td class="prob">18%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①影响因素试验：高温、高湿、强光（较加速试验更剧烈），为处方、包装、贮存条件及降解途径分析提供依据。</div><div class="pt">②加速试验：40℃±2℃、75%±5%RH，放置6个月（0、1、2、3、6个月取样），预测稳定性、初步估计有效期。</div><div class="pt">③长期试验：25℃±2℃、60%±5%RH，至少12个月（持续考察），是确定有效期与贮存条件的最终依据。</div><div class="pt">④指标与计算：含量、有关物质、溶出度、外观、pH、水分；一级降解 t0.9=0.1054/k，k由Arrhenius方程外推。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）影响因素试验（强化试验）（3分）</div><p>在比加速试验更剧烈的条件下考察药物与制剂的稳定性，为处方筛选、包装材料选择、贮存条件确定及降解途径分析提供依据。包括：①高温试验；②高湿试验；③强光照射试验；必要时进行氧化、pH等专项考察。试验中监测含量、有关物质、外观、溶出度等指标的变化。</p><div class="sec-h">（二）加速试验（3分）</div><p>目的：在较短时间内通过强化条件预测药品在常规贮存条件下的稳定性，初步估计有效期。常规条件：温度40℃±2℃、相对湿度75%±5%，放置6个月，分别于0、1、2、3、6个月取样检测；对拟冷藏药品另有相应条件。</p><div class="sec-h">（三）长期试验（留样观察）（2分）</div><p>目的：在接近实际贮存条件下长期留样观察，是确定药品有效期与贮存条件的最终依据。常规条件：温度25℃±2℃、相对湿度60%±5%（或按当地气候带选择相应条件）；一般至少进行12个月以上考察，申报与上市后持续跟踪。</p><div class="sec-h">（四）稳定性评价指标与有效期计算（2分）</div><p>评价指标包括主药含量、有关物质（降解产物）、溶出度、外观性状、pH、水分等；多数药物降解符合一级动力学规律，有效期（t0.9，含量下降至标示量90%的时间）计算公式为：t0.9 = 0.1054/k；反应速率常数k可由Arrhenius方程根据不同温度下的降解速率外推求得。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>「长期试验一般至少进行12个月以上考察」：12个月是申报的最低要求，确定有效期通常需持续考察至24~36个月，规范表述宜为「长期试验持续至36个月，申报时至少提供12个月数据」。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>影响因素</b>：高温·高湿·强光</div><div class="kline"><b>加速</b>：40℃/75%RH·6个月（0/1/2/3/6月）</div><div class="kline"><b>长期</b>：25℃/60%RH·≥12个月</div><div class="kline"><b>指标</b>：含量·有关物质·溶出度·外观·pH·水分</div><div class="kline"><b>有效期</b>：t0.9=0.1054/k·Arrhenius方程</div></div>
+        </td>
+      </tr>
+      <tr id="q18">
+        <td class="no"><a href="#q18">Q18</a></td>
+        <td class="title">灭菌方法及选择原则</td>
+        <td class="prob">18%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①湿热：121℃/15 min（或115℃/30 min、121℃/20 min），F0≥8；适用耐热耐湿注射剂、输液、玻璃器皿。</div><div class="pt">②干热：180℃/2 h；除热原250℃/30 min以上；适用玻璃、金属、凡士林、液状石蜡、油类。</div><div class="pt">③过滤除菌：0.22 μm（或0.1 μm）滤膜，适用热敏药液；不除病毒与热原；用前查完整性。</div><div class="pt">④辐射：γ射线/电子束；环氧乙烷：塑料包装；紫外线：空气与表面。</div><div class="pt">⑤选择：灭菌效果、药物热稳定性与耐辐射性、包装耐受性、给药途径与质量要求，择优对质量影响最小者。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）湿热灭菌法（3分）</div><p>利用高压饱和水蒸气进行灭菌，蒸汽冷凝时放出大量潜热，灭菌效率高、穿透力强，是耐热耐湿制剂与容器最常用的灭菌方法。经典条件为121℃、15 min（F0值＞8为灭菌保证指标）；可根据物品耐热性选择115℃、30 min或121℃、20 min等条件。适用于耐热注射剂、输液、培养基、玻璃器皿等。</p><div class="sec-h">（二）干热灭菌法（2分）</div><p>利用高温干燥空气灭菌，穿透力较弱、所需温度较高、时间较长。典型条件为180℃、2 h；可同时破坏热原（除热原常用250℃、30 min以上）。适用于耐高温但不耐湿的物品，如玻璃器皿、金属器具、凡士林、液状石蜡及油类物质。</p><div class="sec-h">（三）过滤除菌法（2分）</div><p>利用孔径0.22 μm（或更小，如0.1 μm）的微孔滤膜将微生物滤除，不经过加热过程，适用于热敏性药物溶液、生物制品等；注意：过滤除菌只能除去细菌等微生物，不能除去病毒，也不能除去热原；滤膜需在使用前进行完整性检查。</p><div class="sec-h">（四）辐射灭菌与化学灭菌（2分）</div><p>①辐射灭菌：利用γ射线或电子束照射灭菌，不升高物品温度，适合固体药物、包装成品、医疗器械；②环氧乙烷气体灭菌：利用环氧乙烷气体与微生物蛋白质烷基化发挥作用，适合塑料包装、不耐热物品及医疗器械；③紫外线灭菌：主要用于空气与物体表面灭菌。</p><div class="sec-h">（五）灭菌方法的选择原则（1分）</div><p>应综合考虑：①灭菌方法的灭菌保证水平与效果；②药物与辅料的热稳定性、耐辐射性；③包装材料的耐受能力；④给药途径与产品质量要求；在保证灭菌彻底的前提下，优先选择对产品质量影响最小的方法。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>「F0值＞8」规范表述为「F0≥8」（灭菌保证值不低于8 min）；另注意「干热180℃/2 h」是灭菌条件，「除热原」为250℃/30 min以上，两者不可混写。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>湿热</b>：121℃/15 min·F0≥8（耐热耐湿注射剂·输液·器皿）</div><div class="kline"><b>干热</b>：180℃/2 h；除热原250℃/30 min（玻璃·金属·油类）</div><div class="kline"><b>过滤</b>：0.22 μm（热敏药液；不除病毒/热原）</div><div class="kline"><b>辐射</b>：γ射线/电子束（固体药·器械）；环氧乙烷：塑料包装；紫外线：空气/表面</div><div class="kline"><b>选择</b>：灭菌效果·热稳定性·耐辐射·包装·给药途径</div></div>
+        </td>
+      </tr>
+      <tr id="q20">
+        <td class="no"><a href="#q20">Q20</a></td>
+        <td class="title">脂质体的组成、特点及制备</td>
+        <td class="prob">12%</td>
+        <td class="answer">
+          <div class="brief"><span class="badge b-brief">精简</span><div class="pt">①组成：磷脂（大豆磷脂、卵磷脂、脑磷脂、氢化磷脂等，双分子层膜材）+胆固醇（调节膜流动性与刚性、降低通透性、减少渗漏）；水溶性药包封于内水相，脂溶性药分布于双分子层。</div><div class="pt">②特点：靶向性（RES被动靶向；PEG修饰长循环；可主动靶向）；降低毒性；提高稳定性；缓释；可同时包封水溶性与脂溶性药物。</div><div class="pt">③制备：薄膜分散法（最经典）、注入法（乙醇/乙醚注入）、复乳法、逆相蒸发法、熔融法、冷冻干燥法。</div><div class="pt">④评价：包封率、粒径及粒径分布、形态、渗漏率、稳定性、药物含量。</div></div>
+          <details class="full"><summary><span class="badge b-full">完整</span>展开完整10分答案（PDF详细版）</summary><div class="full-body"><p class="src">以下按 PDF「参考答案」原文分层整理，括号内为分值。</p><div class="sec-h">（一）脂质体的组成与结构（3分）</div><p>脂质体系指将药物包封于类脂质双分子层内而形成的微型囊泡，是一种定向给药载体。①磷脂（主要膜材）：如大豆磷脂、卵磷脂、脑磷脂、氢化磷脂等，为两亲性分子，在水相中自发形成双分子层；②胆固醇（膜稳定剂/流动性调节剂）：嵌入磷脂双分子层中，调节膜的刚性与流动性，降低膜通透性，减少药物渗漏，提高脂质体的稳定性；③根据需要加入其他膜材、表面修饰材料与水相介质，水溶性药物包封于内水相，脂溶性药物分布于双分子层膜中。</p><div class="sec-h">（二）脂质体的特点（4分）</div><p>①靶向性：可被网状内皮系统（肝、脾、骨髓）巨噬细胞摄取，具有被动靶向性；表面经聚乙二醇（PEG）等修饰可延长体内循环时间，进一步实现被动或主动靶向；②降低药物毒性：将药物包裹于脂质体内，减少药物在正常组织中的分布，降低蒽醌类等细胞毒药物对心脏、骨髓等的毒性；③提高药物稳定性：保护易氧化、易降解的药物，减少其与外界环境接触；④缓释作用：药物从脂质体中缓慢释放，延长作用时间；⑤可同时包封水溶性与脂溶性药物。</p><div class="sec-h">（三）常用制备方法与质量评价（3分）</div><p>常用制备方法：①薄膜分散法（薄膜水化后超声或挤压形成多层/单层脂质体，最经典）；②注入法（乙醇注入或乙醚注入）；③复乳法（二次乳化法）；④其他如熔融法、逆相蒸发法、冷冻干燥法等。关键质量评价指标：包封率（包封于脂质体内的药物占总药物的比例）、粒径及粒径分布、形态、渗漏率（贮存期内药物泄漏程度）、稳定性与药物含量等。</p></div></details>
+          <div class="note"><span class="badge b-note">注</span>「降低蒽醌类等细胞毒药物对心脏、骨髓的毒性」——阿霉素属蒽环类抗肿瘤抗生素，「蒽醌类」为笔误，应为「蒽环类」。</div>
+        </td>
+        <td class="key">
+          <div class="keys"><span class="badge b-phrase">速记</span><div class="kline"><b>组成</b>：磷脂＋胆固醇（稳膜·降通透·减渗漏）</div><div class="kline"><b>特点</b>：靶向（RES被动·PEG长循环）·降毒·提高稳定性·缓释·水脂双载</div><div class="kline"><b>制备</b>：薄膜分散·注入·复乳·逆相蒸发·熔融·冻干</div><div class="kline"><b>评价</b>：包封率·粒径·形态·渗漏率·稳定性·含量</div></div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="foot">
+    <section>
+      <h2>PDF 中标注的不规范 / 不一致处</h2>
+      <ol>
+      <li><a href="#q1">Q1</a>　PDF 详细答案将「口腔崩解片」括注为「口含片/口腔速溶片」——口含片属另一剂型（口内含化），规范表述只写「口腔崩解片」；「包衣片」已含肠溶衣片，又单列「肠溶片」属分类维度交叉，宜注明「肠溶片即肠溶衣片」；分类未列泡腾片、含片、舌下片，可按需补充。</li>
+      <li><a href="#q2">Q2</a>　①「囊壳由明胶、甘油和水三者组成」宜补充「可另加防腐剂、遮光剂、色素等」；②局限性未列「易溶性药物（如氯化钠、溴化钾）」和「有机溶剂」，教材常列为不宜制胶囊的情形。</li>
+      <li><a href="#q3">Q3</a>　「无热原（无细菌内毒素）」把两者等同并不严谨：细菌内毒素是热原的主要来源，药典检查项表述为「热原或细菌内毒素检查」，答题写「无热原或细菌内毒素」更稳妥。</li>
+      <li><a href="#q6">Q6</a>　「微粉硅胶」规范分类为助流剂（PDF 已括注），答题时写「润滑剂（含助流剂、抗黏剂）：硬脂酸镁、滑石粉、微粉硅胶」更稳妥；崩解剂正文还列有干淀粉、CCMC-Na，比采分点更全。</li>
+      <li><a href="#q7">Q7</a>　①抑菌剂项 PDF 作「一般不得加入抑菌剂」，规范表述为「静脉输液及椎管内、硬膜外、脑池内注射剂不得加入抑菌剂」；②等渗调节剂项列出的「磷酸盐缓冲对」属缓冲剂，等渗调节剂常用代表为氯化钠、葡萄糖、甘油。</li>
+      <li><a href="#q8">Q8</a>　「胆固醇」在乳化剂分类中多作辅助乳化剂/脂质膜材，PDF 归入天然乳化剂，此处按原文保留。</li>
+      <li><a href="#q9">Q9</a>　「反絮凝剂使ζ电位升高」宜表述为「使ζ电位绝对值升高」（ζ电位为负值）；絮凝剂则是使ζ电位绝对值降低。</li>
+      <li><a href="#q11">Q11</a>　PDF 仅列 5 类常见问题；花斑/麻面、叠片、片重差异超限等未列，可按需补充。</li>
+      <li><a href="#q12">Q12</a>　「隔离层（先包一层不透水的衣膜）」表述偏绝对：隔离层常用明胶浆、阿拉伯胶浆等，作用是防止糖浆中水分渗入片芯，宜写「包隔离层（如明胶浆、阿拉伯胶浆）以隔绝水分」。</li>
+      <li><a href="#q14">Q14</a>　「重量差异：控制每片片重与标示片重之间的偏差」表述有误——药典重量差异是每片重量与「平均片重」比较（先求20片平均片重，再逐片比较），不是与标示片重比较。</li>
+      <li><a href="#q17">Q17</a>　「长期试验一般至少进行12个月以上考察」：12个月是申报的最低要求，确定有效期通常需持续考察至24~36个月，规范表述宜为「长期试验持续至36个月，申报时至少提供12个月数据」。</li>
+      <li><a href="#q18">Q18</a>　「F0值＞8」规范表述为「F0≥8」（灭菌保证值不低于8 min）；另注意「干热180℃/2 h」是灭菌条件，「除热原」为250℃/30 min以上，两者不可混写。</li>
+      <li><a href="#q19">Q19</a>　PDF 详细答案只写了骨架型、膜控型、渗透泵型三部分，合计仅 8 分（3+2+3）；采分点中的「胃滞留型：漂浮、膨胀、黏附」及「释药：一级/零级」未在详细答案中展开，答题时应补上胃滞留型（2分）。</li>
+      <li><a href="#q20">Q20</a>　「降低蒽醌类等细胞毒药物对心脏、骨髓的毒性」——阿霉素属蒽环类抗肿瘤抗生素，「蒽醌类」为笔误，应为「蒽环类」。</li>
+      </ol>
+    </section>
+    <section>
+      <h2>相对旧版 HTML 的主要更正</h2>
+      <ol>
+      <li><a href="#q1">Q1</a>　旧稿沿用 PDF 括注「口含片」，已按规范只保留「口腔崩解片」；补全缺点「缓控释片、肠溶片不可掰开、嚼碎或研粉」。</li>
+      <li><a href="#q2">Q2</a>　补全「水溶液或稀乙醇溶液、醛类、刺激性药物不宜」及「可制缓控释/肠溶胶囊」。</li>
+      <li><a href="#q3">Q3</a>　补「有关物质」及特点「胃肠道吸收不良、呕吐、昏迷」等适用人群。</li>
+      <li><a href="#q4">Q4</a>　补「2 cm 经直肠中·下静脉及肛管静脉入下腔静脉、6 cm 经直肠上静脉入门静脉」及基质举例。</li>
+      <li><a href="#q6">Q6</a>　补全四大辅料「作用」；微粉硅胶标注为助流剂（广义润滑剂）。</li>
+      <li><a href="#q7">Q7</a>　补全各附加剂「作用」与代表品种；抑菌剂明确「静脉输液、椎管内、硬膜外、脑池内不得加入」。</li>
+      <li><a href="#q8">Q8</a>　补「阴离子/非离子」细分、固体微粒乳化剂的 O/W·W/O 归属及选择原则 4 条。</li>
+      <li><a href="#q9">Q9</a>　补助悬剂低/高分子分类、ζ电位机制、评价指标（F、再分散性、微粒大小、絮凝度）。</li>
+      <li><a href="#q10">Q10</a>　流程补「总混」；注意事项补「整粒后加润滑剂与外加崩解剂」。</li>
+      <li><a href="#q12">Q12</a>　补薄膜包衣液四类组分（成膜材料/增塑剂/着色遮光剂/溶剂）与包衣作用 6 条。</li>
+      <li><a href="#q13">Q13</a>　旧稿「脱炭」改为 PDF 表述「加活性炭吸附」；补容器处理、充惰性气体、含量测定等要点。</li>
+      <li><a href="#q14">Q14</a>　补各项目说明；「重量差异」由「与标示片重比」更正为「与平均片重比」。</li>
+      <li><a href="#q15">Q15</a>　补检查方法（家兔法/鲎试剂法、光阻法/显微计数法）及专项检查。</li>
+      <li><a href="#q16">Q16</a>　旧稿转速统写「50—100 rpm」，按 PDF 改为篮法 50~100 rpm、桨法 50~75 rpm；补漏槽条件、脱气。</li>
+      <li><a href="#q17">Q17</a>　补加速试验取样点（0、1、2、3、6 月）、指标（pH、水分）及 Arrhenius 外推说明。</li>
+      <li><a href="#q18">Q18</a>　旧稿「干热 180℃/2 h 除热原」更正为「干热灭菌 180℃/2 h；除热原 250℃/30 min 以上」；F0 写为 ≥8。</li>
+      <li><a href="#q19">Q19</a>　补采分点中的胃滞留型（漂浮、膨胀、黏附），并标注 PDF 详细答案缺该 2 分。</li>
+      <li><a href="#q20">Q20</a>　补缓释作用、水脂双载；「蒽醌类」更正为「蒽环类」。</li>
+      </ol>
+      <p class="muted">本次修订：速记列由「采分点短语＋口诀」改为「答案简化版」——只保留语义重要的关键词，按答题顺序分点排列，便于看到词回忆整句答案。</p>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var bar = document.getElementById('controlBar');
+  var barToggle = document.getElementById('barToggle');
+  var table = document.querySelector('table');
+  var ths = Array.prototype.slice.call(document.querySelectorAll('thead th'));
+  var colBtns = Array.prototype.slice.call(document.querySelectorAll('.col-btn'));
+  var ds = Array.prototype.slice.call(document.querySelectorAll('details.full'));
+  var btn = document.getElementById('toggleAll');
+
+  function setBarH() {
+    root.style.setProperty('--bar-h', bar.offsetHeight + 'px');
+  }
+  if (window.ResizeObserver) { new ResizeObserver(setBarH).observe(bar); }
+  window.addEventListener('resize', setBarH);
+  window.addEventListener('load', setBarH);
+
+  barToggle.addEventListener('click', function () {
+    var collapsed = bar.classList.toggle('collapsed');
+    barToggle.textContent = collapsed ? '▸ 展开控制栏' : '▾ 收起控制栏';
+    barToggle.setAttribute('aria-expanded', String(!collapsed));
+    setBarH();
+  });
+
+  function syncBtn() {
+    var anyClosed = ds.some(function (d) { return !d.open; });
+    btn.textContent = anyClosed ? '展开全部完整答案' : '收起全部完整答案';
+  }
+  btn.addEventListener('click', function () {
+    var anyClosed = ds.some(function (d) { return !d.open; });
+    ds.forEach(function (d) { d.open = anyClosed; });
+    syncBtn();
+  });
+  ds.forEach(function (d) { d.addEventListener('toggle', syncBtn); });
+  syncBtn();
+
+  var weights = [4.5, 11, 5.5, 47, 32];
+  var hidden = [false, false, false, false, false];
+  function applyCols() {
+    var sum = 0, i;
+    for (i = 0; i < weights.length; i++) { if (!hidden[i]) sum += weights[i]; }
+    for (i = 0; i < weights.length; i++) {
+      table.classList.toggle('hide-col-' + i, hidden[i]);
+      colBtns[i].classList.toggle('on', !hidden[i]);
+      colBtns[i].classList.toggle('off', hidden[i]);
+      colBtns[i].setAttribute('aria-pressed', String(!hidden[i]));
+      colBtns[i].title = hidden[i] ? '点击显示该列' : '点击隐藏该列';
+      if (!hidden[i] && sum > 0) {
+        ths[i].style.width = (weights[i] / sum * 100).toFixed(3) + '%';
+      }
+    }
+    setBarH();
+  }
+  colBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var idx = parseInt(b.getAttribute('data-col'), 10);
+      if (!hidden[idx] && hidden.filter(function (h) { return !h; }).length === 1) { return; }
+      hidden[idx] = !hidden[idx];
+      applyCols();
+    });
+  });
+  applyCols();
+  setBarH();
+})();
+</script>
+</body>
+</html>
