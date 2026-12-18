@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>药大 349｜法条红蓝标注选读</title>
+<style>
+  :root {font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;color:#263441;background:#f2f5f7;line-height:1.8;--navy:#10364a;--soft:#e7f0f5;--border:#d5e0e6;--red:#922b24;--blue:#204f83}
+  *{box-sizing:border-box}
+  body{margin:0;font-size:16px}
+  a{color:#225a76;text-underline-offset:.2em;overflow-wrap:anywhere}
+  a:hover{color:#12364a}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid #1682a3;outline-offset:3px}
+  .wrap{max-width:1190px;margin:auto;padding-inline:clamp(15px,4vw,40px)}
+  header{background:var(--navy);color:#fff;padding:16px 0 13px;border-bottom:4px solid #80a9bd}
+  header p{margin:0 0 6px;color:#d1e3ed;font-size:14px}
+  header h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.25;letter-spacing:.015em}
+  header .meta{margin:3px 0 0}
+  .layout{display:grid;grid-template-columns:232px minmax(0,1fr);gap:clamp(18px,4vw,42px);padding-top:24px;padding-bottom:44px}
+  .toc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding:14px 16px;border:1px solid var(--border);border-radius:9px;background:white;font-size:13px}
+  .toc-root>summary{font-size:16px;color:var(--navy)}
+  .toc details+details{border-top:1px solid #eef2f5;padding-top:5px}
+  summary{cursor:pointer;color:#275773;font-weight:700}
+  .toc ul{padding:0 0 0 14px;margin:4px 0 9px;list-style:none}
+  .toc li{margin:2px 0}
+  .toc a{text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  .toc .aux{border-top:1px solid #eef2f5;margin-top:9px;padding-top:7px}
+  main{min-width:0}
+  .intro,.toolbar,.document,.reference{background:#fff;border:1px solid var(--border);border-radius:9px}
+  .intro{padding:10px 16px;border-left:4px solid #5b91aa}
+  .intro p{margin:0 0 6px}
+  .intro p:last-child{margin-bottom:0}
+  .intro .scope{font-size:14px;color:#455d6d}
+  .red,.blue{text-decoration:underline;text-decoration-thickness:.095em;text-underline-offset:.22em}
+  .red{color:var(--red);font-weight:700}
+  .blue{color:var(--blue);font-weight:500}
+  .toolbar{position:sticky;top:8px;z-index:2;margin:12px 0 16px;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff}
+  .filters{display:flex;gap:4px;flex-wrap:wrap}
+  button,input{font:inherit}
+  button{padding:4px 9px;line-height:1.45;color:#24475e;border:1px solid #cbdbe5;background:#fff;border-radius:5px;cursor:pointer;font-size:13px}
+  button[aria-pressed="true"]{background:var(--navy);color:white;border-color:var(--navy)}
+  input{min-width:100px;flex:1 1 170px;padding:3px 8px;border:1px solid #cbdbe5;border-radius:5px;font-size:14px}
+  output{font-size:13px;color:#4a6576}
+  .document,.reference{padding:19px clamp(14px,2.9vw,29px);margin:14px 0;scroll-margin-top:66px}
+  .document h2,.reference h2{margin:0;color:var(--navy);font-size:clamp(21px,3.1vw,29px);line-height:1.45}
+  .source{margin:5px 0 11px;font-size:13px;color:#526b79}
+  .chapter{color:var(--navy);font-size:16px;padding:3px 0 3px 9px;border-left:3px solid #81a4bb;background:var(--soft);margin:13px 0 3px;scroll-margin-top:64px}
+  .article{border-bottom:1px solid #e5ecf0;padding:7px 0 8px;scroll-margin-top:68px}
+  .article:last-child{border-bottom:0}
+  .article h4{margin:0 0 3px;color:var(--navy);font-size:15.5px}
+  .statute{margin:3px 0}
+  .ellipsis{margin:0;color:#637781;line-height:1}
+  .reference p,.reference ul{margin:8px 0}
+  .back{font-size:13px}
+  @media(max-width:830px){.layout{grid-template-columns:minmax(0,1fr);gap:13px;padding-top:14px}.toc{position:static;max-height:none}.toc details[open] ul{columns:2}.toolbar{top:3px}}
+  @media(max-width:430px){.statute{font-size:15px}.intro{padding:12px 14px}.toc details[open] ul{columns:1}.toolbar{position:static}.article,.chapter,.document,.reference{scroll-margin-top:8px}}
+  @media print{
+    @page{size:A4;margin:14mm}
+    body{font-size:10.5pt;background:#fff;color:#111;line-height:1.56}
+    .wrap{padding:0;max-width:none}.layout{display:block;padding:0}
+    header{background:#fff;color:#111;border-bottom:2px solid #333;padding:0 0 3mm}header p{color:#444}header h1{font-size:23pt}
+    .toc,.toolbar,.back{display:none}
+    .intro,.document,.reference{border:0;padding:0;margin:4mm 0;border-radius:0}
+    .document h2,.chapter{break-after:avoid}
+    .chapter{background:none;border:0;border-bottom:1px solid #aaa;margin:4mm 0 1mm;padding:0;font-size:14pt}
+    .article{break-inside:avoid;padding:2mm 0}.statute{font-size:10.5pt}
+    .red,.blue{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .blue{text-decoration-style:dotted}
+  }
+
+  .score-label,.score-points{display:none}
+  main[data-view="red"] .article .statute,main[data-view="red"] .article .ellipsis{display:none}
+  main[data-view="red"] .score-label,main[data-view="red"] .score-points{display:block}
+  .score-label{margin:3px 0;color:var(--navy);font-weight:700}
+  .score-points{margin:3px 0 4px;padding-inline-start:1.25em;color:var(--red);font-weight:600}
+  .score-points li+li{margin-top:2px}
+  .score-points li::marker{color:var(--red)}
+  @media print{.score-points{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+ <p>中国药科大学 349 药学综合</p>
+ <h1>法条红蓝标注选读</h1>
+ <p class="meta">2027 届复习</p>
+</div></header>
+<div class="wrap layout">
+ <nav class="toc" aria-label="目录">
+  <details class="toc-root" open><summary>目录</summary>
+  <p class="quick"><a href="#d1">药品管理法</a> · <a href="#d3">实施条例</a></p>
+  <details><summary>中华人民共和国药品管理法</summary><ul><li><a href="#d1-chapter-1">第一章 总则</a></li><li><a href="#d1-chapter-2">第二章 药品研制和注册</a></li><li><a href="#d1-chapter-3">第三章 药品上市许可持有人</a></li><li><a href="#d1-chapter-4">第四章 药品生产</a></li><li><a href="#d1-chapter-5">第五章 药品经营</a></li><li><a href="#d1-chapter-6">第六章 医疗机构药事管理</a></li><li><a href="#d1-chapter-7">第七章 药品上市后管理</a></li><li><a href="#d1-chapter-8">第八章 药品价格和广告</a></li><li><a href="#d1-chapter-10">第十章 监督管理</a></li><li><a href="#d1-chapter-11">第十一章 法律责任</a></li></ul></details><details><summary>中华人民共和国药品管理法实施条例</summary><ul><li><a href="#d3-chapter-2">第二章 药品研制和注册</a></li><li><a href="#d3-chapter-4">第四章 药品生产</a></li><li><a href="#d3-chapter-5">第五章 药品经营</a></li><li><a href="#d3-chapter-6">第六章 医疗机构药事管理</a></li><li><a href="#d3-chapter-7">第七章 监督管理</a></li><li><a href="#d3-chapter-8">第八章 法律责任</a></li></ul></details>
+  <details><summary>其他法规</summary><ul><li><a href="#d2">药品网络销售监督管理办法</a></li><li><a href="#d4">药品经营和使用质量监督管理办法</a></li><li><a href="#d12">中华人民共和国疫苗管理法</a></li><li><a href="#d25">药品召回管理办法</a></li><li><a href="#d26">处方管理办法</a></li><li><a href="#d32">麻醉药品和精神药品管理条例</a></li><li><a href="#hospital">医疗机构麻醉药品和精神药品管理规定</a></li><li><a href="#d36">药品专利纠纷早期解决机制实施办法（试行）</a></li></ul></details>
+  <p class="aux"><a href="#reference">教材定位</a></p>
+  </details>
+ </nav>
+ <main>
+  <section class="intro" aria-label="红蓝标注说明">
+   <p><strong class="red">红线是作答要点。</strong> <span class="blue">蓝线留个印象</span></p>
+   <p class="scope">先通读选段，再点「一句速背」。 <a href="药大349法条冲刺背诵版.html">冲刺简版</a> · <a href="药大349法条冲刺背诵版.html#new-rules">预测题</a></p>
+  </section>
+  <div class="toolbar" aria-label="查看条文">
+   <div class="filters" role="group" aria-label="按标注筛选">
+    <button type="button" data-mode="all" aria-pressed="true">全部选段</button><button type="button" data-mode="red" aria-pressed="false">一句速背</button><button type="button" data-mode="blue" aria-pressed="false">只看含蓝线</button>
+   </div>
+   <input type="search" id="search" placeholder="输入条号、关键词或法规名" aria-label="输入条号、关键词或法规名"><output id="results" aria-live="polite"></output>
+  </div>
+  <section class="document" id="d1" data-title="中华人民共和国药品管理法">
+  <h2>《中华人民共和国药品管理法》</h2>
+  <p class="source">2019 年修订，2019 年 12 月 1 日施行。<a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_b73ec9dabb2d468281d6c994b4bcdaf8.html">正式原文</a></p>
+  <h3 class="chapter" id="d1-chapter-1">第一章 总则</h3>
+<article id="d1-1" class="article" data-number="1" data-red="0" data-blue="0" aria-labelledby="d1-1-title">
+<h4 id="d1-1-title">第一条</h4>
+<p class="statute">为了加强药品管理，保证药品质量，保障公众用药安全和合法权益，保护和促进公众健康，制定本法。</p>
+</article>
+
+<article id="d1-3" class="article" data-number="3" data-red="0" data-blue="1" aria-labelledby="d1-3-title">
+<h4 id="d1-3-title">第三条</h4>
+<p class="statute">药品管理应当以人民健康为中心，坚持<span class="blue">风险管理、全程管控、社会共治</span>的原则，建立科学、严格的监督管理制度，全面提升药品质量，保障药品的安全、有效、可及。</p>
+</article>
+
+<article id="d1-12" class="article" data-number="12" data-red="0" data-blue="1" aria-labelledby="d1-12-title">
+<h4 id="d1-12-title">第十二条</h4>
+<p class="statute">国家建立健全药品追溯制度。国务院药品监督管理部门应当制定统一的药品追溯标准和规范，推进药品<span class="blue">追溯信息互通互享</span>，实现药品可追溯。</p>
+<p class="statute">国家建立<span class="blue">药物警戒</span>制度，对药品不良反应及其他与用药有关的有害反应进行<span class="blue">监测、识别、评估和控制</span>。</p>
+</article>
+
+<h3 class="chapter" id="d1-chapter-2">第二章 药品研制和注册</h3>
+
+<article id="d1-17" class="article" data-number="17" data-red="0" data-blue="1" aria-labelledby="d1-17-title">
+<h4 id="d1-17-title">第十七条</h4>
+<p class="statute">从事药品研制活动，应当遵守药物非临床研究质量管理规范、药物临床试验质量管理规范，保证药品研制<span class="blue">全过程持续符合法定要求</span>。</p>
+</article>
+<article id="d1-18" class="article" data-number="18" data-red="0" data-blue="1" aria-labelledby="d1-18-title">
+<h4 id="d1-18-title">第十八条</h4>
+<p class="statute">开展药物非临床研究，应当符合国家有关规定，有与研究项目相适应的人员、场地、设备、仪器和管理制度，保证有关<span class="blue">数据、资料和样品的真实性</span>。</p>
+</article>
+<article id="d1-19" class="article" data-number="19" data-red="1" data-blue="0" aria-labelledby="d1-19-title">
+<h4 id="d1-19-title">第十九条</h4>
+<p class="statute">开展<strong class="red">药物临床试验</strong>，应当按照国务院药品监督管理部门的规定如实报送研制方法、质量指标、药理及毒理试验结果等有关数据、资料和样品，经国务院<strong class="red">药品监督管理部门批准</strong>。国务院药品监督管理部门应当自受理临床试验申请之日起<strong class="red">六十个工作日</strong>内决定是否同意并通知临床试验申办者，<strong class="red">逾期未通知</strong>的，<strong class="red">视为同意</strong>。其中，开展<strong class="red">生物等效性试验</strong>的，报国务院药品监督管理部门<strong class="red">备案</strong>。</p>
+<p class="statute">开展药物临床试验，应当在具备相应条件的临床试验机构进行。药物<strong class="red">临床试验机构实行备案</strong>管理，具体办法由国务院药品监督管理部门、国务院卫生健康主管部门共同制定。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>临床试验报国家药监批准，受理后60个工作日未通知视为同意。</li>
+  <li>生物等效性试验报国家药监备案。</li>
+  <li>临床试验机构实行备案。</li>
+</ul>
+</article>
+<article id="d1-20" class="article" data-number="20" data-red="0" data-blue="1" aria-labelledby="d1-20-title">
+<h4 id="d1-20-title">第二十条</h4>
+<p class="statute">开展药物临床试验，应当符合伦理原则，制定临床试验方案，<span class="blue">经伦理委员会审查同意</span>。</p>
+</article>
+<article id="d1-21" class="article" data-number="21" data-red="0" data-blue="1" aria-labelledby="d1-21-title">
+<h4 id="d1-21-title">第二十一条</h4>
+<p class="statute">实施药物临床试验，应当向受试者或者其监护人如实说明和解释临床试验的目的和风险等详细情况，取得受试者或者其监护人<span class="blue">自愿签署的知情同意书</span>，并采取有效措施保护受试者合法权益。</p>
+</article>
+
+<article id="d1-24" class="article" data-number="24" data-red="0" data-blue="1" aria-labelledby="d1-24-title">
+<h4 id="d1-24-title">第二十四条</h4>
+<p class="statute">在中国境内上市的药品，应当经国务院药品监督管理部门批准，取得药品注册证书；但是，<span class="blue">未实施审批管理的中药材和中药饮片除外</span>。实施审批管理的中药材、中药饮片品种目录由国务院药品监督管理部门会同国务院中医药主管部门制定。</p>
+</article>
+<article id="d1-25" class="article" data-number="25" data-red="0" data-blue="1" aria-labelledby="d1-25-title">
+<h4 id="d1-25-title">第二十五条</h4>
+<p class="statute">国务院药品监督管理部门在审批药品时，对化学<span class="blue">原料药一并审评审批</span>，对<span class="blue">相关辅料</span>、直接接触药品的<span class="blue">包装材料和容器一并审评</span>，对药品的质量标准、生产工艺、标签和说明书一并核准。</p>
+</article>
+<article id="d1-26" class="article" data-number="26" data-red="1" data-blue="0" aria-labelledby="d1-26-title">
+<h4 id="d1-26-title">第二十六条</h4>
+<p class="statute">对治疗<strong class="red">严重危及生命</strong>且<strong class="red">尚无有效治疗手段</strong>的疾病以及<strong class="red">公共卫生方面急需</strong>的药品，药物临床试验已有数据<strong class="red">显示疗效</strong>并能<strong class="red">预测其临床价值</strong>的，可以<strong class="red">附条件批准</strong>，并在药品注册证书中载明相关事项。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>严重危及生命且无有效疗法的疾病用药，或公共卫生急需药，有疗效数据且能预测临床价值，可附条件批准。</li>
+</ul>
+</article>
+
+<article id="d1-28" class="article" data-number="28" data-red="0" data-blue="1" aria-labelledby="d1-28-title">
+<h4 id="d1-28-title">第二十八条</h4>
+<p class="statute">药品应当符合国家药品标准。经国务院药品监督管理部门核准的药品质量标准<span class="blue">高于国家药品标准</span>的，按照经核准的药品质量标准执行；<span class="blue">没有国家药品标准</span>的，应当符合经核准的药品质量标准。</p>
+<p class="ellipsis" aria-label="省略其余条款">…</p>
+<p class="statute">国务院药品监督管理部门会同国务院卫生健康主管部门组织<span class="blue">药典委员会</span>，负责<span class="blue">国家药品标准的制定和修订</span>。</p>
+</article>
+
+<h3 class="chapter" id="d1-chapter-3">第三章 药品上市许可持有人</h3>
+<article id="d1-30" class="article" data-number="30" data-red="1" data-blue="1" aria-labelledby="d1-30-title">
+<h4 id="d1-30-title">第三十条</h4>
+<p class="statute">药品<strong class="red">上市许可持有人</strong>是指<strong class="red">取得药品注册证书</strong>的<strong class="red">企业或者药品研制机构</strong>等。</p>
+<p class="ellipsis" aria-label="省略其余条款">…</p>
+<p class="statute">药品上市许可持有人的<span class="blue">法定代表人、主要负责人对药品质量全面负责</span>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>药品上市许可持有人是取得药品注册证书的企业或药品研制机构等。</li>
+</ul>
+</article>
+
+<article id="d1-32" class="article" data-number="32" data-red="1" data-blue="0" aria-labelledby="d1-32-title">
+<h4 id="d1-32-title">第三十二条</h4>
+<p class="statute">药品上市许可持有人自行生产药品的，应当依照本法规定取得药品生产许可证；<strong class="red">委托生产</strong>的，应当委托符合条件的药品生产企业。药品上市许可持有人和受托生产企业应当<strong class="red">签订委托协议和质量协议</strong>，并严格履行协议约定的义务。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>持有人与受托生产企业须签委托协议和质量协议。</li>
+</ul>
+</article>
+<article id="d1-33" class="article" data-number="33" data-red="1" data-blue="0" aria-labelledby="d1-33-title">
+<h4 id="d1-33-title">第三十三条</h4>
+<p class="statute">药品<strong class="red">上市许可持有人</strong>应当建立药品上市放行规程，对药品生产企业<strong class="red">出厂放行</strong>的药品进行<strong class="red">审核</strong>，经<strong class="red">质量受权人签字</strong>后<strong class="red">方可放行</strong>。不符合国家药品标准的，不得放行。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>持有人审核出厂放行药品，质量受权人签字后方可上市放行。</li>
+</ul>
+</article>
+
+<article id="d1-36" class="article" data-number="36" data-red="0" data-blue="1" aria-labelledby="d1-36-title">
+<h4 id="d1-36-title">第三十六条</h4>
+<p class="statute">药品上市许可持有人、药品生产企业、药品经营企业和医疗机构应当<span class="blue">建立并实施药品追溯制度</span>，<span class="blue">按照规定提供追溯信息</span>，保证药品可追溯。</p>
+</article>
+<article id="d1-37" class="article" data-number="37" data-red="1" data-blue="1" aria-labelledby="d1-37-title">
+<h4 id="d1-37-title">第三十七条</h4>
+<p class="statute"><strong class="red">药品上市许可持有人</strong>应当建立年度<strong class="red">报告</strong>制度，<strong class="red">每年</strong>将<strong class="red">药品生产销售、上市后研究、风险管理</strong>等情况按照规定<span class="blue">向省、自治区、直辖市</span>人民政府药品监督管理部门报告。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>持有人每年向省级药监报告生产销售、上市后研究和风险管理。</li>
+</ul>
+</article>
+<article id="d1-38" class="article" data-number="38" data-red="0" data-blue="1" aria-labelledby="d1-38-title">
+<h4 id="d1-38-title">第三十八条</h4>
+<p class="statute">药品上市许可持有人为境外企业的，应当由其指定的<span class="blue">在中国境内的企业法人</span>履行药品上市许可持有人义务，与药品上市许可持有人<span class="blue">承担连带责任</span>。</p>
+</article>
+
+<h3 class="chapter" id="d1-chapter-4">第四章 药品生产</h3>
+<article id="d1-41" class="article" data-number="41" data-red="0" data-blue="1" aria-labelledby="d1-41-title">
+<h4 id="d1-41-title">第四十一条</h4>
+<p class="statute">从事药品生产活动，应当经所在地省、自治区、直辖市人民政府药品监督管理部门批准，<span class="blue">取得药品生产许可证</span>。无药品生产许可证的，不得生产药品。</p>
+</article>
+
+<article id="d1-43" class="article" data-number="43" data-red="1" data-blue="0" aria-labelledby="d1-43-title">
+<h4 id="d1-43-title">第四十三条</h4>
+<p class="statute">从事<strong class="red">药品生产活动</strong>，应当遵守药品生产质量管理规范，建立健全药品生产<strong class="red">质量管理体系</strong>，保证药品生产<strong class="red">全过程持续符合</strong>法定要求。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>药品生产须建立质量管理体系，全程持续符合GMP。</li>
+</ul>
+</article>
+
+<article id="d1-47" class="article" data-number="47" data-red="0" data-blue="1" aria-labelledby="d1-47-title">
+<h4 id="d1-47-title">第四十七条</h4>
+<p class="statute">药品生产企业应当建立<span class="blue">药品出厂放行规程</span>，明确出厂放行的标准、条件。符合标准、条件的，经质量受权人签字后方可放行。</p>
+</article>
+
+<h3 class="chapter" id="d1-chapter-5">第五章 药品经营</h3>
+<article id="d1-51" class="article" data-number="51" data-red="0" data-blue="1" aria-labelledby="d1-51-title">
+<h4 id="d1-51-title">第五十一条</h4>
+<p class="statute">从事<span class="blue">药品批发</span>活动，应当经所在地<span class="blue">省、自治区、直辖市</span>人民政府药品监督管理部门批准，取得药品经营许可证。从事<span class="blue">药品零售</span>活动，应当经所在地<span class="blue">县级以上</span>地方人民政府药品监督管理部门批准，取得药品经营许可证。无药品经营许可证的，不得经营药品。</p>
+</article>
+
+<article id="d1-55" class="article" data-number="55" data-red="1" data-blue="0" aria-labelledby="d1-55-title">
+<h4 id="d1-55-title">第五十五条</h4>
+<p class="statute">药品上市许可持有人、药品生产企业、药品经营企业和医疗机构<strong class="red">应当从药品上市许可持有人</strong>或者<strong class="red">具有药品生产、经营资格</strong>的企业<strong class="red">购进药品</strong>；但是，购进未实施审批管理的中药材除外。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>购进药品须选持有人或有药品生产、经营资格的企业。</li>
+</ul>
+</article>
+<article id="d1-56" class="article" data-number="56" data-red="0" data-blue="1" aria-labelledby="d1-56-title">
+<h4 id="d1-56-title">第五十六条</h4>
+<p class="statute">药品经营企业购进药品，应当建立并执行<span class="blue">进货检查验收制度</span>，验明<span class="blue">药品合格证明和其他标识</span>；不符合规定要求的，不得购进和销售。</p>
+</article>
+
+<article id="d1-60" class="article" data-number="60" data-red="0" data-blue="1" aria-labelledby="d1-60-title">
+<h4 id="d1-60-title">第六十条</h4>
+<p class="statute">城乡<span class="blue">集市贸易市场可以出售中药材</span>，国务院另有规定的除外。</p>
+</article>
+<article id="d1-61" class="article" data-number="61" data-red="0" data-blue="0" aria-labelledby="d1-61-title">
+<h4 id="d1-61-title">第六十一条</h4>
+<p class="statute">药品上市许可持有人、药品经营企业通过网络销售药品，应当遵守本法药品经营的有关规定。具体管理办法由国务院药品监督管理部门会同国务院卫生健康主管部门等部门制定。</p>
+</article>
+<article id="d1-62" class="article" data-number="62" data-red="1" data-blue="0" aria-labelledby="d1-62-title">
+<h4 id="d1-62-title">第六十二条</h4>
+<p class="statute">药品<strong class="red">网络交易</strong>第三方<strong class="red">平台</strong>提供者应当按照国务院药品监督管理部门的规定，<strong class="red">向</strong>所在地省、自治区、直辖市人民<strong class="red">政府</strong>药品监督管理部门<strong class="red">备案</strong>。</p>
+<p class="statute">第三方平台提供者应当依法对申请进入平台经营的药品上市许可持有人、药品经营企业的<strong class="red">资质等进行审核</strong>，保证其符合法定要求，并对发生在平台的药品经营行为进行管理。</p>
+<p class="statute">第三方平台提供者发现进入平台经营的药品上市许可持有人、药品经营企业有<strong class="red">违反本法规定</strong>行为的，应当<strong class="red">及时制止</strong>并<strong class="red">立即报告</strong>所在地<strong class="red">县级</strong>人民政府药品监督管理部门；发现<strong class="red">严重违法行为</strong>的，应当<strong class="red">立即停止提供</strong>网络交易<strong class="red">平台服务</strong>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>第三方网售平台向所在地省级药监部门备案。</li>
+  <li>平台须审核入驻者资质。</li>
+  <li>发现入驻者违法，平台须及时制止并立即报所在地县级药监。</li>
+  <li>发现严重违法，平台须立即停止提供服务。</li>
+</ul>
+</article>
+
+<article id="d1-65" class="article" data-number="65" data-red="0" data-blue="1" aria-labelledby="d1-65-title">
+<h4 id="d1-65-title">第六十五条</h4>
+<p class="statute">医疗机构因<span class="blue">临床急需进口少量药品</span>的，经<span class="blue">国务院药品监督管理部门或者</span><span class="blue">国务院授权</span>的省、自治区、直辖市人民政府批准，可以进口。进口的药品应当在<span class="blue">指定医疗机构内用于特定医疗目的</span>。</p>
+</article>
+
+<h3 class="chapter" id="d1-chapter-6">第六章 医疗机构药事管理</h3>
+<article id="d1-69" class="article" data-number="69" data-red="0" data-blue="1" aria-labelledby="d1-69-title">
+<h4 id="d1-69-title">第六十九条</h4>
+<p class="statute">医疗机构应当配备依法经过资格认定的药师或者其他药学技术人员，负责本单位的药品管理、<span class="blue">处方审核和调配</span>、合理用药指导等工作。非药学技术人员不得直接从事药剂技术工作。</p>
+</article>
+
+<article id="d1-73" class="article" data-number="73" data-red="1" data-blue="0" aria-labelledby="d1-73-title">
+<h4 id="d1-73-title">第七十三条</h4>
+<p class="statute">依法经过资格认定的药师或者其他药学技术人员<strong class="red">调配处方</strong>，应当进行核对，对处方所列药品<strong class="red">不得擅自更改或者代用</strong>。对有<strong class="red">配伍禁忌或者超剂量</strong>的处方，应当<strong class="red">拒绝调配</strong>；必要时，经处方医师<strong class="red">更正或者重新签字</strong>，<strong class="red">方可调配</strong>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>药师调配处方不得擅改或代用药品。</li>
+  <li>配伍禁忌或超剂量须拒调，处方医师更正或重签后才可调配。</li>
+</ul>
+</article>
+<article id="d1-74" class="article" data-number="74" data-red="0" data-blue="1" aria-labelledby="d1-74-title">
+<h4 id="d1-74-title">第七十四条</h4>
+<p class="statute">医疗机构配制制剂，应当经所在地省、自治区、直辖市人民政府<span class="blue">药品监督管理部门批准</span>，<span class="blue">取得医疗机构制剂许可证</span>。无医疗机构制剂许可证的，不得配制制剂。</p>
+</article>
+
+<article id="d1-76" class="article" data-number="76" data-red="1" data-blue="1" aria-labelledby="d1-76-title">
+<h4 id="d1-76-title">第七十六条</h4>
+<p class="statute">医疗机构配制的制剂，应当是<span class="blue">本单位临床需要而市场上没有供应</span>的品种，并应当经所在地省、自治区、直辖市人民政府药品监督管理部门批准；但是，法律对配制中药制剂另有规定的除外。</p>
+<p class="statute">医疗机构配制的制剂应当按照规定进行质量检验；合格的，<span class="blue">凭医师处方在本单位使用</span>。经国务院药品监督管理部门或者省、自治区、直辖市人民政府药品监督管理部门批准，医疗机构配制的制剂可以在指定的医疗机构之间调剂使用。</p>
+<p class="statute"><strong class="red">医疗机构配制的制剂</strong><strong class="red">不得在市场上销售</strong>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>院内制剂不得在市场销售。</li>
+</ul>
+</article>
+<h3 class="chapter" id="d1-chapter-7">第七章 药品上市后管理</h3>
+<article id="d1-77" class="article" data-number="77" data-red="0" data-blue="1" aria-labelledby="d1-77-title">
+<h4 id="d1-77-title">第七十七条</h4>
+<p class="statute">药品上市许可持有人应当制定药品<span class="blue">上市后风险管理计划</span>，主动开展药品上市后研究，对药品的安全性、有效性和质量可控性进行进一步确证，加强对已上市药品的持续管理。</p>
+</article>
+<article id="d1-78" class="article" data-number="78" data-red="1" data-blue="0" aria-labelledby="d1-78-title">
+<h4 id="d1-78-title">第七十八条</h4>
+<p class="statute">对<strong class="red">附条件批准</strong>的药品，药品上市许可持有人应当采取相应<strong class="red">风险管理措施</strong>，并在<strong class="red">规定期限内</strong>按照要求<strong class="red">完成相关研究</strong>；<strong class="red">逾期未按照要求</strong>完成研究或者不能证明其<strong class="red">获益大于风险</strong>的，国务院药品监督管理部门应当依法处理，直至<strong class="red">注销药品注册证书</strong>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>附条件批准后，持有人须采取风险管理措施并限期完成研究。</li>
+  <li>逾期未按要求完成研究或不能证明获益大于风险，国家药监依法处理直至注销注册证书。</li>
+</ul>
+</article>
+<article id="d1-79" class="article" data-number="79" data-red="0" data-blue="1" aria-labelledby="d1-79-title">
+<h4 id="d1-79-title">第七十九条</h4>
+<p class="statute">对药品生产过程中的变更，按照其对药品安全性、有效性和质量可控性的风险和产生影响的程度，实行分类管理。<span class="blue">属于重大变更的</span>，应当<span class="blue">经国务院药品监督管理部门批准</span>，其他变更应当按照国务院药品监督管理部门的规定<span class="blue">备案或者报告</span>。</p>
+</article>
+
+<h3 class="chapter" id="d1-chapter-8">第八章 药品价格和广告</h3>
+
+<article id="d1-88" class="article" data-number="88" data-red="0" data-blue="1" aria-labelledby="d1-88-title">
+<h4 id="d1-88-title">第八十八条</h4>
+<p class="statute">禁止药品上市许可持有人、药品生产企业、药品经营企业和医疗机构在药品购销中<span class="blue">给予、收受回扣</span>或者其他不正当利益。</p>
+</article>
+
+<h3 class="chapter" id="d1-chapter-10">第十章 监督管理</h3>
+<article id="d1-98" class="article" data-number="98" data-red="1" data-blue="1" aria-labelledby="d1-98-title">
+<h4 id="d1-98-title">第九十八条</h4>
+<p class="statute">禁止生产（包括配制，下同）、销售、使用假药、劣药。</p>
+<p class="statute">有下列情形之一的，<strong class="red">为假药</strong>：</p>
+<p class="statute">（一）<strong class="red">药品所含成份</strong>与国家药品标准规定的<strong class="red">成份不符</strong>；</p>
+<p class="statute">（二）以<strong class="red">非药品冒充药品</strong>或者以<strong class="red">他种药品冒充此种药品</strong>；</p>
+<p class="statute">（三）<strong class="red">变质</strong>的药品；</p>
+<p class="statute">（四）药品所标明的<strong class="red">适应症或者功能主治超出规定范围</strong>。</p>
+<p class="statute">有下列情形之一的，<strong class="red">为劣药</strong>：</p>
+<p class="statute">（一）药品<strong class="red">成份的含量不符合国家药品标准</strong>；</p>
+<p class="statute">（二）<strong class="red">被污染</strong>的药品；</p>
+<p class="statute">（三）<strong class="red">未标明或者更改有效期</strong>的药品；</p>
+<p class="statute">（四）<strong class="red">未注明或者更改产品批号</strong>的药品；</p>
+<p class="statute">（五）<strong class="red">超过有效期</strong>的药品；</p>
+<p class="statute">（六）<strong class="red">擅自添加防腐剂、辅料</strong>的药品；</p>
+<p class="statute">（七）<strong class="red">其他不符合药品标准</strong>的药品。</p>
+<p class="statute">禁止<span class="blue">未取得药品批准证明文件生产、进口药品</span>；禁止使用未按照规定审评、审批的原料药、包装材料和容器生产药品。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>所含成份与国标规定的成份不符，属假药。</li>
+  <li>以非药品冒充药品或他种药品冒充本品，属假药。</li>
+  <li>变质药品属假药。</li>
+  <li>标示适应症或功能主治超范围，属假药。</li>
+  <li>药品成份含量不符国家药品标准，属劣药。</li>
+  <li>药品被污染，属劣药。</li>
+  <li>有效期未标明或被更改，属劣药。</li>
+  <li>产品批号未注明或被更改，属劣药。</li>
+  <li>药品超过有效期，属劣药。</li>
+  <li>擅加防腐剂或辅料，属劣药。</li>
+  <li>其他不符合药品标准的药品，属劣药。</li>
+</ul>
+</article>
+
+<article id="d1-113" class="article" data-number="113" data-red="0" data-blue="1" aria-labelledby="d1-113-title">
+<h4 id="d1-113-title">第一百一十三条</h4>
+<p class="statute">药品监督管理部门发现药品违法行为<span class="blue">涉嫌犯罪</span>的，应当及时将案件<span class="blue">移送公安机关</span>。</p>
+</article>
+<h3 class="chapter" id="d1-chapter-11">第十一章 法律责任</h3>
+
+<article id="d1-115" class="article" data-number="115" data-red="1" data-blue="0" aria-labelledby="d1-115-title">
+<h4 id="d1-115-title">第一百一十五条</h4>
+<p class="statute"><strong class="red">未取得</strong>药品生产<strong class="red">许可证</strong>、药品经营许可证或者医疗机构制剂许可证<strong class="red">生产、销售药品的</strong>，<strong class="red">责令关闭</strong>，<strong class="red">没收</strong>违法生产、销售的药品和<strong class="red">违法所得</strong>，并处违法生产、销售的药品（包括已售出和未售出的药品，下同）货值金额<strong class="red">十五倍以上三十倍以下</strong>的罚款；货值金额不足十万元的，<strong class="red">按十万元计算</strong>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>无生产、经营或制剂许可即制售药品，责令关闭并没收违法药品和所得。</li>
+  <li>无证制售和制售假药均罚货值15～30倍，不足10万元按10万元计。</li>
+</ul>
+</article>
+<article id="d1-116" class="article" data-number="116" data-red="1" data-blue="0" aria-labelledby="d1-116-title">
+<h4 id="d1-116-title">第一百一十六条</h4>
+<p class="statute"><strong class="red">生产、销售假药</strong>的，<strong class="red">没收</strong>违法生产、销售的药品和<strong class="red">违法所得</strong>，责令<strong class="red">停产停业整顿</strong>，<strong class="red">吊销药品批准证明文件</strong>，并处违法生产、销售的药品货值金额十五倍以上三十倍以下的罚款；货值金额不足十万元的，按十万元计算；情节严重的，吊销药品生产许可证、药品经营许可证或者医疗机构制剂许可证，十年内不受理其相应申请；药品上市许可持有人为境外企业的，十年内禁止其药品进口。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>制售假药，没收违法药品和所得、停产停业整顿、吊销药品批准证明文件。</li>
+</ul>
+</article>
+<article id="d1-117" class="article" data-number="117" data-red="1" data-blue="1" aria-labelledby="d1-117-title">
+<h4 id="d1-117-title">第一百一十七条</h4>
+<p class="statute"><span class="blue">生产、销售劣药</span>的，没收违法生产、销售的药品和违法所得，并处违法生产、销售的药品货值金额<span class="blue">十倍以上二十倍以下</span>的罚款；违法<span class="blue">生产、批发</span>的药品货值金额不足十万元的，按十万元计算，<span class="blue">违法零售</span>的药品货值金额不足一万元的，按一万元计算；情节严重的，责令停产停业整顿直至吊销药品批准证明文件、药品生产许可证、药品经营许可证或者医疗机构制剂许可证。</p>
+<p class="statute">生产、销售的<strong class="red">中药饮片不符合药品标准</strong>，<strong class="red">尚不影响安全性、有效性</strong>的，责令<strong class="red">限期改正，给予警告</strong>；<strong class="red">可以处十万元以上五十万元以下</strong>的罚款。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>制售不达标中药饮片但尚不影响安全性、有效性，限改、警告，可罚10万～50万元。</li>
+</ul>
+</article>
+<article id="d1-118" class="article" data-number="118" data-red="1" data-blue="1" aria-labelledby="d1-118-title">
+<h4 id="d1-118-title">第一百一十八条</h4>
+<p class="statute"><strong class="red">生产、销售假药</strong>，或者生产、销售<strong class="red">劣药且情节严重</strong>的，对法定代表人、主要负责人、直接负责的主管人员和其他<strong class="red">责任人员</strong>，没收违法行为发生期间自本单位所获收入，并处<span class="blue">所获收入百分之三十以上三倍以下</span>的罚款，<strong class="red">终身禁止</strong>从事<strong class="red">药品生产经营活动</strong>，并可以由公安机关处五日以上十五日以下的拘留。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>制售假药，或制售劣药且情节严重，相关责任人员终身禁业。</li>
+</ul>
+</article>
+<article id="d1-119" class="article" data-number="119" data-red="0" data-blue="1" aria-labelledby="d1-119-title">
+<h4 id="d1-119-title">第一百一十九条</h4>
+<p class="statute">药品使用单位使用假药、劣药的，<span class="blue">按照销售假药、零售劣药的规定处罚</span>；情节严重的，法定代表人、主要负责人、直接负责的主管人员和其他责任人员有医疗卫生人员执业证书的，还应当吊销执业证书。</p>
+</article>
+
+<article id="d1-124" class="article" data-number="124" data-red="0" data-blue="1" aria-labelledby="d1-124-title">
+<h4 id="d1-124-title">第一百二十四条</h4>
+<p class="statute">未经批准进口<span class="blue">少量境外已合法上市的药品</span>，<span class="blue">情节较轻的</span>，可以依法<span class="blue">减轻或者免予处罚</span>。</p>
+</article>
+
+<article id="d1-126" class="article" data-number="126" data-red="0" data-blue="1" aria-labelledby="d1-126-title">
+<h4 id="d1-126-title">第一百二十六条</h4>
+<p class="statute">除本法另有规定的情形外，药品上市许可持有人、药品生产企业、药品经营企业、药物非临床安全性评价研究机构、药物临床试验机构等未遵守药品生产质量管理规范、药品经营质量管理规范、药物非临床研究质量管理规范、药物临床试验质量管理规范等的，责令<span class="blue">限期改正，给予警告</span>；<span class="blue">逾期不改正</span>的，处十万元以上五十万元以下的罚款；情节严重的，处五十万元以上二百万元以下的罚款，责令停产停业整顿直至吊销药品批准证明文件、药品生产许可证、药品经营许可证等，药物非临床安全性评价研究机构、药物临床试验机构等五年内不得开展药物非临床安全性评价研究、药物临床试验，对法定代表人、主要负责人、直接负责的主管人员和其他责任人员，没收违法行为发生期间自本单位所获收入，并处所获收入百分之十以上百分之五十以下的罚款，十年直至终身禁止从事药品生产经营等活动。</p>
+</article>
+<article id="d1-127" class="article" data-number="127" data-red="0" data-blue="1" aria-labelledby="d1-127-title">
+<h4 id="d1-127-title">第一百二十七条</h4>
+<p class="statute">违反本法规定，有下列行为之一的，责令限期改正，给予警告；逾期不改正的，处十万元以上五十万元以下的罚款：</p>
+<p class="ellipsis" aria-label="省略其余条款">…</p>
+<p class="statute">（三）<span class="blue">未按照规定建立并实施药品追溯制度</span>；</p>
+</article>
+
+<article id="d1-133" class="article" data-number="133" data-red="0" data-blue="1" aria-labelledby="d1-133-title">
+<h4 id="d1-133-title">第一百三十三条</h4>
+<p class="statute">违反本法规定，医疗机构将其配制的<span class="blue">制剂在市场上销售</span>的，<span class="blue">责令改正，没收</span>违法销售的制剂和违法所得，并处违法销售制剂货值金额二倍以上五倍以下的罚款；情节严重的，并处货值金额五倍以上十五倍以下的罚款；货值金额不足五万元的，按五万元计算。</p>
+</article>
+
+<article id="d1-144" class="article" data-number="144" data-red="0" data-blue="1" aria-labelledby="d1-144-title">
+<h4 id="d1-144-title">第一百四十四条</h4>
+<p class="statute">因药品质量问题受到损害的，受害人可以向药品上市许可持有人、药品生产企业请求赔偿损失，也可以向药品经营企业、医疗机构请求赔偿损失。接到受害人赔偿请求的，应当实行<span class="blue">首负责任制，先行赔付</span>；先行赔付后，<span class="blue">可以依法追偿</span>。</p>
+<p class="statute">生产假药、劣药或者明知是假药、劣药仍然销售、使用的，受害人或者其近亲属除请求赔偿损失外，还可以请求支付价款十倍或者损失三倍的赔偿金；增加赔偿的金额不足一千元的，为一千元。</p>
+</article>
+
+<article id="d1-151" class="article" data-number="151" data-red="0" data-blue="1" aria-labelledby="d1-151-title">
+<h4 id="d1-151-title">第一百五十一条</h4>
+<p class="statute">本章规定的货值金额以违法生产、销售药品的<span class="blue">标价计算</span>；没有标价的，按照<span class="blue">同类药品的市场价格</span>计算。</p>
+</article>
+
+</section>
+<section class="document" id="d3" data-title="中华人民共和国药品管理法实施条例">
+  <h2>《中华人民共和国药品管理法实施条例》</h2>
+  <p class="source">国务院令第 828 号，2026 年 5 月 15 日施行。<a href="https://www.mee.gov.cn/zcwj/gwywj/202601/t20260128_1142757.shtml">正式原文</a></p>
+  
+
+<h3 class="chapter" id="d3-chapter-2">第二章 药品研制和注册</h3>
+
+<article id="d3-9" class="article" data-number="9" data-red="0" data-blue="1" aria-labelledby="d3-9-title">
+<h4 id="d3-9-title">第九条</h4>
+<p class="statute">依照药品管理法第十九条第一款规定批准开展的药物临床试验<span class="blue">变更申办者</span>的，应当向<span class="blue">国务院药品监督管理部门提出申请</span>。国务院药品监督管理部门应当自受理申请之日起<span class="blue">20个工作日</span>内进行审查并作出决定。</p>
+</article>
+
+<article id="d3-15" class="article" data-number="15" data-red="0" data-blue="1" aria-labelledby="d3-15-title">
+<h4 id="d3-15-title">第十五条</h4>
+<p class="statute">为支持以临床价值为导向的药品研制和创新，国务院药品监督管理部门可以对符合条件的药品注册申请采用<span class="blue">突破性治疗药物程序</span>、<span class="blue">附条件批准程序</span>、<span class="blue">优先审评审批程序</span>、<span class="blue">特别审批程序</span>等，加快药品上市。</p>
+</article>
+
+<article id="d3-21" class="article" data-number="21" data-red="1" data-blue="0" aria-labelledby="d3-21-title">
+<h4 id="d3-21-title">第二十一条</h4>
+<p class="statute">对<strong class="red">儿童用药品</strong>新品种、采用新剂型或者新规格的儿童用药品、增加儿童适应症的药品，符合条件的，给予<strong class="red">不超过2年</strong>的<strong class="red">市场独占期</strong>。</p>
+<p class="statute">对符合条件的<strong class="red">罕见病治疗用药品</strong>，药品上市许可持有人<strong class="red">承诺保障药品供应</strong>的，给予<strong class="red">不超过7年</strong>的市场独占期。药品上市许可持有人不履行保障药品供应承诺的，<strong class="red">市场独占期终止</strong>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>符合条件的儿童用药可获最长2年市场独占。</li>
+  <li>符合条件的罕见病药，持有人承诺保供可独占最长7年，未履约则终止。</li>
+</ul>
+</article>
+<article id="d3-22" class="article" data-number="22" data-red="1" data-blue="1" aria-labelledby="d3-22-title">
+<h4 id="d3-22-title">第二十二条</h4>
+<p class="statute">国家对含有新型化学成份的药品以及符合条件的其他药品的上市许可持有人提交的<strong class="red">自行取得且未披露</strong>的试验数据和其他<strong class="red">数据实施保护</strong>，任何人不得对该未披露的试验数据和其他数据进行不正当的商业利用。</p>
+<p class="statute">前款规定的数据的保护期限<strong class="red">自药品注册之日</strong>起<strong class="red">不超过6年</strong>。在保护期限内，其他申请人未经药品上市许可持有人同意，使用前款规定的数据申请药品注册的，<span class="blue">不予许可</span>；但是，其他申请人提交<span class="blue">自行取得数据的除外</span>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>持有人自行取得且未披露的试验等数据，符合条件的自药品注册日起最长保护6年。</li>
+</ul>
+</article>
+
+<h3 class="chapter" id="d3-chapter-4">第四章 药品生产</h3>
+
+<article id="d3-31" class="article" data-number="31" data-red="1" data-blue="0" aria-labelledby="d3-31-title">
+<h4 id="d3-31-title">第三十一条</h4>
+<p class="statute">药品上市许可持有人委托生产药品的，应当委托符合条件的药品生产企业。药品上市许可持有人应当履行供应商审核、药品生产过程中的变更管理、药品上市放行等责任，对<strong class="red">受托生产企业</strong>进行监督，保证药品生产全过程持续符合法定要求。受托生产企业应当按照药品生产质量管理规范组织生产，<strong class="red">不得再次委托生产</strong>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>受托生产企业不得再委托生产。</li>
+</ul>
+</article>
+<article id="d3-32" class="article" data-number="32" data-red="1" data-blue="0" aria-labelledby="d3-32-title">
+<h4 id="d3-32-title">第三十二条</h4>
+<p class="statute">药品上市许可持有人<strong class="red">确有需要</strong>的，可以委托符合条件的药品生产企业<strong class="red">分段生产</strong>下列药品：</p>
+<p class="statute">（一）生产<strong class="red">工艺、设施设备有特殊要求</strong>的<strong class="red">创新药</strong>；</p>
+<p class="statute">（二）国务院有关部门提出的<strong class="red">临床急需</strong>的药品、应对<strong class="red">突发公共卫生事件急需</strong>的药品或者<strong class="red">储备需要</strong>的药品；</p>
+<p class="statute">（三）国务院药品监督管理部门规定的其他药品。</p>
+<p class="statute">药品上市许可持有人委托分段生产药品的，应当建立覆盖药品<strong class="red">生产全过程</strong>和<strong class="red">全部生产场地</strong>的<strong class="red">统一质量保证体系</strong>，保证药品生产全过程持续符合法定要求。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>工艺或设备特殊的创新药及国务院有关部门提出的临床急需、公卫应急或储备药，持有人确有需要可委托分段生产。</li>
+  <li>分段生产须由持有人用统一质量保证体系覆盖全程及各场地。</li>
+</ul>
+</article>
+<article id="d3-33" class="article" data-number="33" data-red="1" data-blue="1" aria-labelledby="d3-33-title">
+<h4 id="d3-33-title">第三十三条</h4>
+<p class="statute">有下列情形之一，<strong class="red">超出疫苗上市许可持有人生产能力</strong>的，经<strong class="red">国务院药品监督管理部门批准</strong>，疫苗上市许可持有人可以<strong class="red">委托</strong>符合条件的疫苗生产企业生产或者<strong class="red">分段生产疫苗</strong>：</p>
+<p class="statute">（一）生产<span class="blue">多联多价疫苗</span>；</p>
+<p class="statute">（二）国务院有关部门提出<span class="blue">疾病预防、控制急需或者储备需要</span>；</p>
+<p class="statute">（三）国务院药品监督管理部门规定的其他情形。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>疫苗超持有人产能且符合规定情形，经国家药监批准可委托或分段生产。</li>
+</ul>
+</article>
+
+<article id="d3-36" class="article" data-number="36" data-red="1" data-blue="1" aria-labelledby="d3-36-title">
+<h4 id="d3-36-title">第三十六条</h4>
+<p class="statute">取得药品批准证明文件前生产的下列药品，符合<strong class="red">药品上市放行要求</strong>的，在<strong class="red">取得药品批准证明文件后</strong>，可以<strong class="red">上市销售</strong>：</p>
+<p class="statute">（一）通过相应药品生产质量管理规范<strong class="red">符合性检查</strong>的<strong class="red">商业规模批次</strong>产品；</p>
+<p class="statute">（二）属于<span class="blue">新药、罕见病治疗用药品、短缺药品</span>以及<span class="blue">其他临床急需</span>的药品的，在通过相应药品生产质量管理规范符合性<span class="blue">检查之后生产</span>的商业规模批次产品。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>获批前生产的商业批次通过相应GMP符合性检查，获批且符合放行要求后可上市。</li>
+</ul>
+</article>
+
+<h3 class="chapter" id="d3-chapter-5">第五章 药品经营</h3>
+
+<article id="d3-45" class="article" data-number="45" data-red="0" data-blue="1" aria-labelledby="d3-45-title">
+<h4 id="d3-45-title">第四十五条</h4>
+<p class="statute">药品网络交易第三方平台提供者应当建立健全药品网络销售质量管理体系，设立相应的管理部门、<span class="blue">配备药学技术人员</span>等相关专业人员，制定并实施药品质量管理、配送管理等制度。药品网络交易第三方平台提供者应当对申请进入平台经营的药品上市许可持有人、药品经营企业的资质等进行审核，对平台展示的药品信息进行检查，对发生在平台的药品经营行为进行管理。药品网络交易第三方平台提供者应当按照规定<span class="blue">保存审核、检查记录</span>以及平台展示的药品信息。</p>
+</article>
+<article id="d3-46" class="article" data-number="46" data-red="1" data-blue="0" aria-labelledby="d3-46-title">
+<h4 id="d3-46-title">第四十六条</h4>
+<p class="statute">疫苗、血液制品、麻醉药品、精神药品、医疗用毒性药品、放射性药品、药品类易制毒化学品等国家实行<strong class="red">特殊管理的药品不得通过网络销售</strong>；<strong class="red">其他用药风险较高的药品</strong>，<strong class="red">不得通过网络零售</strong>。具体目录由国务院药品监督管理部门制定。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>国家特殊管理药品禁网售，其他较高风险药品禁网络零售。</li>
+</ul>
+</article>
+
+<h3 class="chapter" id="d3-chapter-6">第六章 医疗机构药事管理</h3>
+
+<article id="d3-55" class="article" data-number="55" data-red="0" data-blue="1" aria-labelledby="d3-55-title">
+<h4 id="d3-55-title">第五十五条</h4>
+<p class="statute">医疗机构应当向所在地省级人民政府药品监督管理部门报送拟配制制剂的数据、资料和样品，经审评审批取得医疗机构制剂注册证书后，方可配制；但是，<span class="blue">仅应用传统工艺配制的中药制剂</span>，医疗机构向所在地省级人民政府药品监督管理部门<span class="blue">备案后即可配制</span>。</p>
+</article>
+
+<article id="d3-59" class="article" data-number="59" data-red="0" data-blue="1" aria-labelledby="d3-59-title">
+<h4 id="d3-59-title">第五十九条</h4>
+<p class="statute">医疗机构制剂只能凭医师处方在本医疗机构使用，不得在市场上销售或者<span class="blue">变相销售</span>，<span class="blue">不得发布医疗机构制剂广告</span>。</p>
+<p class="statute">发生灾情、疫情以及其他突发事件或者临床急需而市场上没有供应时，经<span class="blue">省级</span>人民政府药品监督管理部门批准，在规定期限内，医疗机构制剂可以<span class="blue">在指定的医疗机构之间调剂使用</span>；但是，调剂使用国务院药品监督管理部门规定的<span class="blue">特殊医疗机构制剂</span>以及<span class="blue">跨省级行政区域</span>调剂使用医疗机构制剂的，应当经<span class="blue">国务院药品监督管理部门批准</span>。省级以上人民政府药品监督管理部门应当自受理申请之日起5个工作日内进行审查并作出决定。</p>
+</article>
+
+<h3 class="chapter" id="d3-chapter-7">第七章 监督管理</h3>
+
+<article id="d3-64" class="article" data-number="64" data-red="1" data-blue="0" aria-labelledby="d3-64-title">
+<h4 id="d3-64-title">第六十四条</h4>
+<p class="statute"><strong class="red">药品上市许可持有人、药品生产企业</strong>应当按照规定在药品包装上<strong class="red">赋予追溯标识</strong>。药品上市许可持有人、药品生产企业、<strong class="red">药品经营企业和医疗机构</strong>应当按照规定<strong class="red">提供追溯信息</strong>，保证药品可追溯。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>持有人和生产企业须在药品包装上赋予追溯标识。</li>
+  <li>持有人、生产企业、经营企业和医疗机构均须提供追溯信息。</li>
+</ul>
+</article>
+<article id="d3-71" class="article" data-number="71" data-red="1" data-blue="1" aria-labelledby="d3-71-title">
+<h4 id="d3-71-title">第七十一条</h4>
+<p class="statute">下列情形属于药品管理法第九十八条第二款第二项<strong class="red">规定的假药</strong>：</p>
+<p class="statute">（一）不具备疾病预防、治疗、诊断功能的物质或者<span class="blue">成份不明的物质</span>，在标签、说明书上宣称具有疾病预防、治疗、诊断功能冒充药品的；</p>
+<p class="statute">（二）<span class="blue">使用其他药品的名称或者批准文号</span>，在标签、说明书上标注不具有的适应症或者功能主治的；</p>
+<p class="statute">（三）<strong class="red">药品成份</strong>与其在<strong class="red">标签、说明书</strong>上<strong class="red">标注的成份不符</strong>的；</p>
+<p class="statute">（四）标注<span class="blue">虚假的药品批准文号、药品上市许可持有人</span>的；</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>实际成份与标签、说明书标示成份不符，属冒充类假药。</li>
+</ul>
+</article>
+<article id="d3-72" class="article" data-number="72" data-red="1" data-blue="0" aria-labelledby="d3-72-title">
+<h4 id="d3-72-title">第七十二条</h4>
+<p class="statute">依照药品管理法第九十八条第二款第四项规定认定假药，以及依照药品管理法第九十八条第三款第三项至第五项规定认定劣药，<strong class="red">不需要进行药品检验</strong>。依照药品管理法第九十八条第二款、第三款的其他规定认定假药或者劣药，<strong class="red">应当进行药品检验</strong>；但是，原料、辅料的采购和使用记录等<strong class="red">证据能够充分证明</strong>属于假药或者劣药的，<strong class="red">可以不进行药品检验</strong>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>标示适应症或功能主治超范围、效期或批号未标或被改、药品过期，认定假劣药无需检验。</li>
+  <li>其他情形须检验，原辅料记录等足以认定假劣药时可免检。</li>
+</ul>
+</article>
+
+<h3 class="chapter" id="d3-chapter-8">第八章 法律责任</h3>
+
+<article id="d3-86" class="article" data-number="86" data-red="1" data-blue="1" aria-labelledby="d3-86-title">
+<h4 id="d3-86-title">第八十六条</h4>
+<p class="statute"><strong class="red">药品经营企业、医疗机构</strong>履行了药品管理法、疫苗管理法、本条例规定的<strong class="red">进货检查验收</strong>等义务，有<strong class="red">充分证据证明其不知道</strong>所销售或者使用的药品是假药、劣药的，<strong class="red">免予处罚</strong>，但<strong class="red">应当收缴</strong>其销售或者使用的假药、劣药；造成人身、财产或者其他损害的，<span class="blue">依法承担赔偿责任</span>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>药品经营企业或医疗机构履行进货查验等义务，能充分证明不知是假劣药，免罚但须收缴假劣药。</li>
+</ul>
+</article>
+
+</section>
+  <section class="document" id="d2" data-title="药品网络销售监督管理办法">
+  <h2>《药品网络销售监督管理办法》</h2>
+  <p class="source"><a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202301/t20230104_2891295.html">正式原文</a></p>
+  
+
+<article id="d2-8" class="article" data-number="8" data-red="1" data-blue="0" aria-labelledby="d2-8-title">
+<h4 id="d2-8-title">第八条</h4>
+<p class="statute">药品网络销售企业应当按照经过批准的经营方式和经营范围经营。药品网络销售企业为药品<strong class="red">上市许可持有人</strong>的，<strong class="red">仅能销售其取得药品注册证书</strong>的药品。<strong class="red">未取得药品零售资质</strong>的，<strong class="red">不得向个人销售</strong>药品。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>持有人仅网售自己取得注册证书的药品。</li>
+  <li>无零售资质的网售企业不得向个人售药。</li>
+</ul>
+</article>
+<article id="d2-9" class="article" data-number="9" data-red="1" data-blue="1" aria-labelledby="d2-9-title">
+<h4 id="d2-9-title">第九条</h4>
+<p class="statute">通过网络<strong class="red">向个人销售处方药</strong>的，应当确保<strong class="red">处方来源真实、可靠</strong>，并实行<strong class="red">实名制</strong>。</p>
+<p class="statute">药品网络零售企业应当与<strong class="red">电子处方提供单位签订协议</strong>，并严格按照有关规定进行<strong class="red">处方审核调配</strong>，对<strong class="red">已经使用的电子处方进行标记</strong>，避免处方重复使用。</p>
+<p class="statute"><strong class="red">第三方平台承接电子处方</strong>的，应当对电子处方提供单位的情况进行<strong class="red">核实</strong>，并<strong class="red">签订协议</strong>。</p>
+<p class="ellipsis" aria-label="省略其余条款">…</p>
+<p class="statute">药品网络零售企业接收的处方为<span class="blue">纸质处方影印版本</span>的，应当采取有效措施<span class="blue">避免处方重复使用</span>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>向个人网售处方药须确保处方真实可靠并实行实名购药。</li>
+  <li>网络零售企业须与电子处方提供单位签协议。</li>
+  <li>网络零售企业须审核调配处方，标记已用电子处方以防重复。</li>
+  <li>平台承接电子处方须核实提供单位并签协议。</li>
+</ul>
+</article>
+<article id="d2-11" class="article" data-number="11" data-red="0" data-blue="1" aria-labelledby="d2-11-title">
+<h4 id="d2-11-title">第十一条</h4>
+<p class="statute">药品网络销售企业为药品上市许可<span class="blue">持有人</span>或者药品<span class="blue">批发</span>企业的，应当向所在地<span class="blue">省级</span>药品监督管理部门<span class="blue">报告</span>。药品网络销售企业为药品<span class="blue">零售</span>企业的，应当向所在地<span class="blue">市县级</span>药品监督管理部门<span class="blue">报告</span>。</p>
+</article>
+<article id="d2-13" class="article" data-number="13" data-red="1" data-blue="1" aria-labelledby="d2-13-title">
+<h4 id="d2-13-title">第十三条</h4>
+<p class="statute">从事处方药销售的药品网络零售企业，应当在每个药品展示页面下突出显示“处方药须凭处方在药师指导下购买和使用”等<strong class="red">风险警示信息</strong>。<strong class="red">处方药销售前</strong>，应当向消费者充分<strong class="red">告知</strong>相关风险警示信息，并经消费者<strong class="red">确认知情</strong>。</p>
+<p class="statute">药品网络零售企业应当将<span class="blue">处方药与非处方药区分展示</span>，并在相关网页上显著标示处方药、非处方药。</p>
+<p class="statute">药品网络零售企业在处方药销售主页面、首页面不得直接公开展示处方药包装、标签等信息。通过<span class="blue">处方审核前</span>，不得展示说明书等信息，<span class="blue">不得提供处方药购买</span>的相关服务。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>网售处方药前须告知风险并确认消费者知情。</li>
+</ul>
+</article>
+
+<article id="d2-22" class="article" data-number="22" data-red="0" data-blue="1" aria-labelledby="d2-22-title">
+<h4 id="d2-22-title">第二十二条</h4>
+<p class="statute">第三方平台应当对药品网络销售活动<span class="blue">建立检查监控制度</span>。发现入驻的药品网络销售企业有违法行为的应当及时制止，并立即向所在地县级药品监督管理部门报告。</p>
+</article>
+
+</section>
+<section class="document" id="d4" data-title="药品经营和使用质量监督管理办法">
+  <h2>《药品经营和使用质量监督管理办法》</h2>
+  <p class="source"><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_db526cfcd7204874b8b23297fa3b02dc.html">正式原文</a></p>
+  
+<article id="d4-19" class="article" data-number="19" data-red="1" data-blue="1" aria-labelledby="d4-19-title">
+<h4 id="d4-19-title">第十九条</h4>
+<p class="statute">药品经营许可证载明事项分为许可事项和登记事项。</p>
+<p class="statute">许可事项是指<span class="blue">经营地址、经营范围、经营方式、仓库地址</span>。</p>
+<p class="statute"><strong class="red">登记事项</strong>是指企业名称、统一社会信用代码、法定代表人、<strong class="red">主要负责人</strong>、质量负责人等。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>经营许可证的主要负责人属于登记事项。</li>
+</ul>
+</article>
+
+<article id="d4-42" class="article" data-number="42" data-red="0" data-blue="1" aria-labelledby="d4-42-title">
+<h4 id="d4-42-title">第四十二条</h4>
+<p class="statute">药品零售企业应当遵守国家处方药与非处方药分类管理制度，按规定<span class="blue">凭处方销售处方药</span>，处方保留不少于五年。</p>
+</article>
+<article id="d4-43" class="article" data-number="43" data-red="0" data-blue="1" aria-labelledby="d4-43-title">
+<h4 id="d4-43-title">第四十三条</h4>
+<p class="statute">药品零售连锁总部应当建立健全质量管理体系，<span class="blue">统一企业标识</span>、规章制度、<span class="blue">计算机系统</span>、人员培训、<span class="blue">采购配送</span>、<span class="blue">票据管理</span>、<span class="blue">药学服务标准规范</span>等，对所属零售门店的经营活动履行管理责任。</p>
+</article>
+
+<article id="d4-72" class="article" data-number="72" data-red="1" data-blue="0" aria-labelledby="d4-72-title">
+<h4 id="d4-72-title">第七十二条</h4>
+<p class="statute">药品零售企业有以下情形之一的，由药品监督管理部门<strong class="red">责令限期改正</strong>；<strong class="red">逾期不改正</strong>的，处<strong class="red">五千元以上五万元以下</strong>罚款；<strong class="red">造成危害后果</strong>的，处<strong class="red">五万元以上二十万元以下</strong>罚款：</p>
+<p class="statute">（一）<strong class="red">未按规定凭处方销售处方药</strong>的；</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>药店无处方销售处方药，责令限期改正。</li>
+  <li>逾期不改罚5000元～5万元，造成危害后果罚5万～20万元。</li>
+</ul>
+</article>
+</section>
+
+<section class="document" id="d12" data-title="中华人民共和国疫苗管理法">
+  <h2>《中华人民共和国疫苗管理法》</h2>
+  <p class="source"><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_dde03480953841a5912c864dc29003d0.html">正式原文</a></p>
+  
+<article id="d12-26" class="article" data-number="26" data-red="0" data-blue="1" aria-labelledby="d12-26-title">
+<h4 id="d12-26-title">第二十六条</h4>
+<p class="statute"><span class="blue">每批疫苗销售前或者进口时</span>，应当经国务院药品监督管理部门指定的批签发机构按照相关技术要求进行<span class="blue">审核、检验</span>。符合要求的，<span class="blue">发给批签发证明</span>；不符合要求的，发给不予批签发通知书。</p>
+</article>
+
+<article id="d12-52" class="article" data-number="52" data-red="0" data-blue="1" aria-labelledby="d12-52-title">
+<h4 id="d12-52-title">第五十二条</h4>
+<p class="statute">预防接种异常反应，是指<span class="blue">合格的疫苗</span>在<span class="blue">实施规范接种过程中</span>或者实施规范接种后造成受种者<span class="blue">机体组织器官、功能损害</span>，<span class="blue">相关各方均无过错</span>的药品不良反应。</p>
+</article>
+</section>
+
+<section class="document" id="d25" data-title="药品召回管理办法">
+  <h2>《药品召回管理办法》</h2>
+  <p class="source"><a href="https://ypjg.ln.gov.cn/ypjg/zwgk/flfg/zcjd/9EBF932BCF5548479A0DFA5EF80F02C9/index.shtml">正式原文</a></p>
+  <article id="d25-3" class="article" data-number="3" data-red="0" data-blue="1" aria-labelledby="d25-3-title">
+<h4 id="d25-3-title">第三条</h4>
+<p class="statute">本办法所称药品召回，是指<span class="blue">药品上市许可持有人</span>（以下称持有人）按照规定的程序<span class="blue">收回已上市的存在质量问题或者其他安全隐患药品</span>，并采取相应措施，及时<span class="blue">控制风险、消除隐患</span>的活动。</p>
+</article>
+<article id="d25-13" class="article" data-number="13" data-red="1" data-blue="1" aria-labelledby="d25-13-title">
+<h4 id="d25-13-title">第十三条</h4>
+<p class="statute">（一）<strong class="red">一级召回</strong>：使用该药品可能或者已经引起<strong class="red">严重健康危害</strong>的；</p>
+<p class="statute">（二）<span class="blue">二级召回</span>：使用该药品可能或者已经引起<span class="blue">暂时或者可逆的健康危害</span>的；</p>
+<p class="statute">（三）<span class="blue">三级召回</span>：使用该药品<span class="blue">一般不会引起健康危害</span>，但由于<span class="blue">其他原因需要收回</span>的。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>可能或已造成严重健康危害的，属一级召回。</li>
+</ul>
+</article>
+
+</section>
+<section class="document" id="d26" data-title="处方管理办法">
+  <h2>《处方管理办法》</h2>
+  <p class="source"><a href="https://www.nhc.gov.cn/wjw/c100221/202201/6a4ee53e4a3a407fbd9f520e1e2662c5/files/%E5%A4%84%E6%96%B9%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95.pdf">正式原文</a></p>
+  
+
+<article id="d26-37" class="article" data-number="37" data-red="0" data-blue="1" aria-labelledby="d26-37-title">
+<h4 id="d26-37-title">第三十七条</h4>
+<p class="statute">药师调剂处方时必须做到“四查十对”：查处方，对<span class="blue">科别、姓名、年龄</span>；查药品，对<span class="blue">药名、剂型、规格、数量</span>；查配伍禁忌，对<span class="blue">药品性状、用法用量</span>；查用药合理性，对<span class="blue">临床诊断</span>。</p>
+</article>
+
+</section>
+
+<section class="document" id="d32" data-title="麻醉药品和精神药品管理条例">
+  <h2>《麻醉药品和精神药品管理条例》</h2>
+  <p class="source"><a href="https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1744">正式原文</a></p>
+  
+
+<article id="d32-30" class="article" data-number="30" data-red="0" data-blue="1" aria-labelledby="d32-30-title">
+<h4 id="d32-30-title">第三十条</h4>
+<p class="statute"><span class="blue">麻醉药品和第一类精神药品不得零售</span>。</p>
+</article>
+<article id="d32-31" class="article" data-number="31" data-red="0" data-blue="1" aria-labelledby="d32-31-title">
+<h4 id="d32-31-title">第三十一条</h4>
+<p class="statute">经所在地<span class="blue">设区的市级药品监督管理部门批准</span>，实行<span class="blue">统一进货、统一配送、统一管理</span>的药品零售连锁企业可以从事<span class="blue">第二类精神药品</span>零售业务。</p>
+</article>
+<article id="d32-32" class="article" data-number="32" data-red="0" data-blue="1" aria-labelledby="d32-32-title">
+<h4 id="d32-32-title">第三十二条</h4>
+<p class="statute">第二类精神药品零售企业应当凭<span class="blue">执业医师出具的处方</span>，按规定剂量销售第二类精神药品，并将<span class="blue">处方保存2年</span>备查；禁止超剂量或者无处方销售第二类精神药品；<span class="blue">不得向未成年人销售</span>第二类精神药品。</p>
+</article>
+</section>
+<section class="document" id="hospital" data-title="医疗机构麻醉药品和精神药品管理规定">
+  <h2>《医疗机构麻醉药品和精神药品管理规定》</h2>
+  <p class="source">国卫医政发〔2026〕21 号，2026 年 10 月 1 日施行。 <a href="https://wjw.shanxi.gov.cn/tzgg/sjzcwj/202609/t20260910_10217719.shtml">正式原文</a></p>
+  <article id="hospital-2" class="article" data-number="2" data-red="0" data-blue="1" aria-labelledby="hospital-2-title">
+<h4 id="hospital-2-title">第二条</h4>
+<p class="statute">本规定所称麻精药品是指列入药用类麻醉药品和精神药品目录的药品，包括药用类麻醉药品和第一类精神药品、<span class="blue">第二类精神药品</span>。</p>
+</article>
+<article id="hospital-19" class="article" data-number="19" data-red="1" data-blue="0" aria-labelledby="hospital-19-title">
+<h4 id="hospital-19-title">第十九条</h4>
+<p class="statute"><strong class="red">麻精药品</strong>实行<strong class="red">专人负责、专库（柜）储存</strong>。其中，<strong class="red">麻醉药品、第一类精神药品</strong>的专库（柜）实行<strong class="red">双人双锁管理</strong>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>医疗机构麻精药品含二类精神药品，须专人管理、专库或专柜储存。</li>
+  <li>医疗机构麻醉药品和一类精神药品须双人双锁储存。</li>
+</ul>
+</article>
+
+</section>
+
+<section class="document" id="d36" data-title="药品专利纠纷早期解决机制实施办法（试行）">
+  <h2>《药品专利纠纷早期解决机制实施办法（试行）》</h2>
+  <p class="source"><a href="https://www.cpi.ac.cn/tggg/qtggtg/202107/t20210705_302199.html">正式原文</a></p>
+  <article id="d36-6" class="article" data-number="6" data-red="1" data-blue="0" aria-labelledby="d36-6-title">
+<h4 id="d36-6-title">第六条</h4>
+<p class="statute">化学仿制药申请人提交药品上市许可申请时，应当对照已在中国上市药品专利信息登记平台公开的专利信息，针对被仿制药每一件相关的药品专利作出声明。声明分为四类：</p>
+<p class="statute"><strong class="red">一类声明</strong>：中国上市药品专利信息登记平台中<strong class="red">没有被仿制药的相关专利信息</strong>；</p>
+<p class="statute"><strong class="red">二类声明</strong>：中国上市药品专利信息登记平台收录的被仿制药相关专利权<strong class="red">已终止或者被宣告无效</strong>，或者仿制药申请人已获得专利权人相关<strong class="red">专利实施许可</strong>；</p>
+<p class="statute"><strong class="red">三类声明</strong>：中国上市药品专利信息登记平台收录有被仿制药相关专利，仿制药申请人承诺在相应<strong class="red">专利权有效期届满之前</strong>所申请的仿制药<strong class="red">暂不上市</strong>；</p>
+<p class="statute"><strong class="red">四类声明</strong>：中国上市药品专利信息登记平台收录的被仿制药相关专利权<strong class="red">应当被宣告无效</strong>，或者其仿制药<strong class="red">未落入相关专利权保护范围</strong>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>一类声明指登记平台无被仿制药的相关专利信息。</li>
+  <li>二类声明指相关专利已终止或无效，或已取得实施许可。</li>
+  <li>三类声明承诺相关专利到期前仿制药暂不上市。</li>
+  <li>四类声明主张相关专利应无效，或仿制药不落入保护范围。</li>
+</ul>
+</article>
+<article id="d36-7" class="article" data-number="7" data-red="0" data-blue="1" aria-labelledby="d36-7-title">
+<h4 id="d36-7-title">第七条</h4>
+<p class="statute">专利权人或者利害关系人对<span class="blue">四类专利声明有异议</span>的，可以自国家药品审评机构公开药品上市许可申请之日起<span class="blue">45日内</span>，就申请上市药品的相关技术方案是否落入相关专利权保护范围向人民法院<span class="blue">提起诉讼</span>或者向国务院专利行政部门<span class="blue">请求行政裁决</span>。当事人对国务院专利行政部门作出的行政裁决不服的，可以在收到行政裁决书后依法向人民法院起诉。</p>
+</article>
+<article id="d36-8" class="article" data-number="8" data-red="1" data-blue="0" aria-labelledby="d36-8-title">
+<h4 id="d36-8-title">第八条</h4>
+<p class="statute">收到人民法院立案或者国务院专利行政部门<strong class="red">受理通知书副本</strong>后，<strong class="red">国务院药品监督管理部门</strong>对<strong class="red">化学仿制药注册申请</strong>设置<strong class="red">9个月</strong>的等待期。等待期自<strong class="red">人民法院立案</strong>或者国务院<strong class="red">专利行政部门受理</strong>之日起，<strong class="red">只设置一次</strong>。等待期内国家药品审评机构<strong class="red">不停止技术审评</strong>。</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>国家药监收到立案或受理通知副本，对化学仿制药设9个月等待期。</li>
+  <li>等待期自法院立案或专利部门受理日起算，只设一次，技术审评照常。</li>
+</ul>
+</article>
+<article id="d36-9" class="article" data-number="9" data-red="1" data-blue="1" aria-labelledby="d36-9-title">
+<h4 id="d36-9-title">第九条</h4>
+<p class="statute">对技术审评通过的化学仿制药注册申请，国家药品审评机构结合人民法院生效判决或者国务院专利行政部门行政裁决作出相应处理：</p>
+<p class="statute">（一）确认<strong class="red">落入相关专利权保护范围</strong>的，<strong class="red">待专利权期限届满前</strong>将相关化学仿制药注册申请<strong class="red">转入行政审批</strong>环节；</p>
+<p class="statute">（二）确认<strong class="red">不落入相关专利权保护范围</strong>或者<strong class="red">双方和解</strong>的，按照程序将相关化学仿制药注册申请<strong class="red">转入行政审批</strong>环节；</p>
+<p class="statute">（三）相关<strong class="red">专利权被依法无效</strong>的，按照程序将相关化学仿制药注册申请转入行政审批环节；</p>
+<p class="statute">（四）<span class="blue">超过等待期</span>，国务院药品监督管理部门<span class="blue">未收到</span>人民法院的生效判决或者调解书，或者国务院专利行政部门的行政裁决，按照程序将相关化学仿制药注册申请<span class="blue">转入行政审批</span>环节；</p>
+<p class="score-label">技术审评通过的化学仿制药</p>
+<ul class="score-points" aria-label="一句速背">
+  <li>落入保护范围，待专利期届满前转入行政审批。</li>
+  <li>不落入、双方和解或专利无效，按程序转入行政审批。</li>
+</ul>
+</article>
+
+</section>
+
+  <section id="reference" class="reference">
+   <h2>教材定位</h2>
+   <p><strong>商标</strong>　《中国药事法理论与实务》第四版第九章第三节「医药商标保护」。看注册原则和有效期。 <a href="https://www.icourse163.org/spoc/course/CPU-1003544017">药大课程目录</a></p>
+   <h3 id="textbook-medical-insurance">医保</h3>
+   <p>《药事管理与法规》第九版第一章第二节第三目「基本医疗保险药品管理」。2026 年版第 12–18 页。2024 届查<a href="https://www.nhsa.gov.cn/art/2020/7/31/art_173_10977.html">目录准入和支付</a>，2022 届查<a href="https://www.nhsa.gov.cn/art/2021/5/10/art_104_6527.html">双通道与用药安全</a>。 <a href="https://www.zxhsd.com/kgsm/ts/2026/04/08/6829013.shtml">2026 年版目录</a></p>
+   <p class="back"><a href="#top">返回顶部</a></p>
+  </section>
+ </main>
+</div>
+<script>
+ const main = document.querySelector("main");
+ const control = document.querySelector('#search');
+ const buttons = [...document.querySelectorAll('[data-mode]')];
+ const status = document.querySelector('#results');
+ const laws = [...document.querySelectorAll('.document')].map(section => ({
+   section,
+   title: section.dataset.title.toLowerCase(),
+   entries: [...section.querySelectorAll('.article')].map(el => ({
+     el,
+     text: el.querySelector('h4').textContent.toLowerCase() + ' ' + [...el.querySelectorAll('.statute, .score-label, .score-points')].map(p => p.textContent.toLowerCase()).join(' ')
+   }))
+ }));
+ if (window.matchMedia('(max-width: 830px)').matches) {
+   document.querySelectorAll('.toc details[open]').forEach(details => { details.open = false; });
+ }
+ let mode = 'all';
+ function update() {
+   main.dataset.view = mode;
+   const query = control.value.trim().toLowerCase();
+   const number = query.match(/^第?(\d+)\s*条?$/)?.[1];
+   let total = 0;
+   let points = 0;
+   for (const { section, title, entries } of laws) {
+     let visible = 0;
+     for (const { el, text } of entries) {
+       const colorMatches = mode === 'all' || el.dataset[mode] === '1';
+       const textMatches = !query || (number ? el.dataset.number === number : text.includes(query) || title.includes(query));
+       el.hidden = !(colorMatches && textMatches);
+       if (!el.hidden) {
+         visible++;
+         if (mode === "red") points += el.querySelectorAll(".score-points li").length;
+       }
+     }
+     section.hidden = visible === 0;
+     total += visible;
+     for (const heading of section.querySelectorAll('.chapter')) {
+       let next = heading.nextElementSibling;
+       let shown = false;
+       while (next?.classList.contains('article')) {
+         if (!next.hidden) shown = true;
+         next = next.nextElementSibling;
+       }
+       heading.hidden = !shown;
+     }
+   }
+   status.textContent = mode === 'all' && !query ? '' : total ? (mode === 'red' ? '速背 ' + points + ' 句' : '显示 ' + total + ' 条') : '无符合条件的条文';
+ }
+ buttons.forEach(button => button.addEventListener('click', () => {
+   mode = button.dataset.mode;
+   buttons.forEach(item => item.setAttribute('aria-pressed', item === button));
+   update();
+ }));
+ control.addEventListener('input', update);
+ document.querySelectorAll('.toc a').forEach(link => link.addEventListener('click', () => {
+   const target = document.querySelector(link.hash);
+   if (!target || !target.closest('[hidden]')) return;
+   control.value = '';
+   buttons[0].click();
+ }));
+</script>
+</body>
+</html>
